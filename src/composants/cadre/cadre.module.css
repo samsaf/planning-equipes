@@ -2,7 +2,8 @@
    Uniquement les tokens de la charte (design-system/tokens.css). */
 
 .page {
-  min-width: 1280px;
+  /* Un écran de 1280 px garde sa largeur utile même avec une barre de défilement. */
+  min-width: 1240px;
   min-height: 100vh;
   display: flex;
   flex-direction: column;

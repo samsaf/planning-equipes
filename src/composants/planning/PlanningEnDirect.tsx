@@ -8,7 +8,7 @@ import { usePlanningEnDirect } from "@/composants/donnees/usePlanningEnDirect";
 import { ajouterJours, formaterSemaine } from "@/domaine/calendrier";
 import { NOM_DE_L_ORIGINE, heure } from "./Journal";
 import type { Message } from "./messages";
-import { PlanningInteractif } from "./PlanningInteractif";
+import { PlanningComplet } from "./PlanningComplet";
 import styles from "./planning.module.css";
 
 /** Un message reste affiché ce temps-là, puis l'état de la semaine revient. */
@@ -75,7 +75,7 @@ export function PlanningEnDirect({ serviceId, lundi }: { serviceId: string; lund
       : message;
 
   return (
-    <PlanningInteractif
+    <PlanningComplet
       etat={direct.etat}
       serviceId={serviceId}
       lundi={lundi}
@@ -88,6 +88,8 @@ export function PlanningEnDirect({ serviceId, lundi }: { serviceId: string; lund
       executer={actionsApi}
       ecriture={acces.ecriture === true}
       demanderAcces={acces.demander}
+      rapports={direct.rapports}
+      apresEcritureEnMasse={direct.recharger}
     />
   );
 }

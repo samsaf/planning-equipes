@@ -488,6 +488,75 @@ button.agent {
   grid-column: 1 / -1;
 }
 
+/* ---------- Colonne de droite : rapport de génération, puis équipe ---------- */
+.cote {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+  min-width: 0;
+}
+.rapport {
+  border: var(--trait-filet) solid var(--filet);
+  border-left: var(--espace-1) solid var(--accent);
+  padding: var(--espace-4);
+}
+.rapport[data-complet="true"] {
+  border-left-color: var(--action);
+}
+.rapportTete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espace-3);
+}
+.rapportBilan {
+  margin: 0 0 var(--espace-3);
+}
+.rapportLignes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: var(--trait-filet) solid var(--filet);
+}
+.rapportLigne {
+  padding: var(--espace-2) 0;
+  border-bottom: var(--trait-filet) solid var(--filet);
+}
+.rapportOu,
+.rapportQuoi,
+.rapportPourquoi {
+  margin: 0;
+}
+.rapportOu {
+  font: var(--text-texte-fort);
+}
+.rapportOu::first-letter {
+  text-transform: uppercase;
+}
+.rapportQuoi {
+  font: var(--text-legende);
+  font-weight: 700;
+}
+.rapportPourquoi {
+  font: var(--text-legende);
+  color: var(--texte-secondaire);
+}
+.rapportHeure {
+  margin: var(--espace-3) 0 0;
+  font: var(--text-legende);
+  color: var(--texte-secondaire);
+}
+.equipePied {
+  margin-top: var(--espace-4);
+  padding-top: var(--espace-4);
+  border-top: var(--trait-filet) solid var(--filet);
+}
+.piedEcran {
+  margin: var(--espace-8) 0 0;
+  font: var(--text-legende);
+  color: var(--texte-secondaire);
+}
+
 /* ---------- Grand écran, vidéoprojecteur : tout est écrit plus gros ---------- */
 @media (min-width: 1600px) {
   .corps {
@@ -530,6 +599,10 @@ button.agent {
   }
   .membreCharge,
   .membreAbsence,
+  .rapportQuoi,
+  .rapportPourquoi,
+  .rapportHeure,
+  .piedEcran,
   .entreeHeure,
   .legende,
   .bandeauSuite {

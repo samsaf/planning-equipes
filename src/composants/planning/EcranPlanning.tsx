@@ -27,8 +27,10 @@ export interface EcranPlanningProps {
   actionsDuMembre?: (membre: MembreEquipe) => ReactNode;
   zoneEquipe?: ZoneDeDepot;
   piedEquipe?: ReactNode;
-  /** Sous la grille : rapport de génération, par exemple. */
-  complement?: ReactNode;
+  /** Au-dessus de l'équipe : le rapport de génération, par exemple. */
+  panneau?: ReactNode;
+  /** Tout en bas de la colonne principale. */
+  pied?: ReactNode;
 }
 
 /** L'écran Planning, entièrement décrit par ses propriétés : aucune lecture, aucune écriture ici. */
@@ -70,16 +72,19 @@ export function EcranPlanning(props: EcranPlanningProps) {
             legende={`Planning de ${service.nom}, semaine ${formaterSemaine(lundi)}`}
           />
           <Legende />
-          {props.complement}
           <Journal evenements={props.journal} />
+          {props.pied}
         </div>
-        <Equipe
-          equipe={modele.equipe}
-          rendreNom={props.rendreNom}
-          actionsDuMembre={props.actionsDuMembre}
-          zone={props.zoneEquipe}
-          pied={props.piedEquipe}
-        />
+        <div className={styles.cote}>
+          {props.panneau}
+          <Equipe
+            equipe={modele.equipe}
+            rendreNom={props.rendreNom}
+            actionsDuMembre={props.actionsDuMembre}
+            zone={props.zoneEquipe}
+            pied={props.piedEquipe}
+          />
+        </div>
       </div>
     </>
   );

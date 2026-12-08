@@ -36,7 +36,7 @@ import type { AgentEnPoste, CaseDuPlanning, MembreEquipe } from "./modele";
 import styles from "./planning.module.css";
 
 export interface PlanningInteractifProps
-  extends Pick<EcranPlanningProps, "etat" | "serviceId" | "lundi" | "aujourdhui" | "journal" | "recents" | "actions" | "complement"> {
+  extends Pick<EcranPlanningProps, "etat" | "serviceId" | "lundi" | "aujourdhui" | "journal" | "recents" | "actions" | "panneau" | "pied"> {
   message: Message | null;
   dire: (message: Message | null) => void;
   /** Affichage immédiat d'une modification, avant la confirmation du serveur. */
@@ -229,7 +229,8 @@ function EcranAvecCibles({
       recents={props.recents}
       message={props.message}
       actions={props.actions}
-      complement={props.complement}
+      panneau={props.panneau}
+      pied={props.pied}
       piedEquipe={props.piedEquipe}
       zoneEquipe={{
         ref: zoneEquipe.setNodeRef,
@@ -345,6 +346,7 @@ export function PlanningInteractif(props: PlanningInteractifProps) {
 
   return (
     <DndContext
+      id="planning"
       sensors={capteurs}
       collisionDetection={collisions}
       onDragStart={surDebut}

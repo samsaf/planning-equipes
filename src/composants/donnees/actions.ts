@@ -3,7 +3,7 @@
  * l'API HTTP. L'écran ne décide de rien : le serveur revérifie tout avec les mêmes règles.
  */
 import type { Generation } from "@/application/casDUsage";
-import type { Affectation, Poste, Violation } from "@/domaine/types";
+import type { Absence, Affectation, Poste, Violation } from "@/domaine/types";
 
 export type EchecDAction =
   | { ok: false; motif: "regle"; violations: Violation[] }
@@ -25,7 +25,7 @@ export interface Actions {
     du: string,
     au: string,
     motif?: string,
-  ): Promise<Reponse<EcritureFaite & { postesLiberes: Poste[] }>>;
+  ): Promise<Reponse<EcritureFaite & { absence: Absence; postesLiberes: Poste[] }>>;
   generer(serviceId: string, semaine: string): Promise<Reponse<Generation>>;
   reinitialiser(): Promise<Reponse<{ message: string }>>;
 }
