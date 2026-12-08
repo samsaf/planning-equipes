@@ -1,7 +1,8 @@
 /**
  * Passage entre les lignes de la base (snake_case) et les types du domaine.
- * Fonctions pures, utilisées par le serveur et par le navigateur.
+ * Fonctions pures.
  */
+import type { EvenementJournal, RapportEnregistre } from "../../application/depot";
 import type { BesoinNonCouvert } from "../../domaine/generateur";
 import type {
   Absence,
@@ -74,9 +75,6 @@ export interface LigneEvenement {
   creneau: Creneau | null;
 }
 
-export const COLONNES_AFFECTATION = "id, agent_id, service_id, jour, creneau, origine, explication";
-export const COLONNES_ABSENCE = "id, agent_id, du, au, motif";
-
 export const versService = (l: LigneService): Service => ({
   id: l.id,
   nom: l.nom,
@@ -117,6 +115,26 @@ export const versAbsence = (l: LigneAbsence): Absence => ({
   motif: l.motif,
 });
 
+export const versEvenement = (l: LigneEvenement): EvenementJournal => ({
+  id: l.id,
+  creeLe: l.cree_le,
+  origine: l.origine,
+  type: l.type,
+  message: l.message,
+  serviceId: l.service_id,
+  jour: l.jour,
+  creneau: l.creneau,
+});
+
+export const versRapport = (l: LigneRapport): RapportEnregistre => ({
+  id: l.id,
+  serviceId: l.service_id,
+  semaine: l.semaine,
+  affectationsCreees: l.affectations_creees,
+  nonCouverts: l.non_couverts ?? [],
+  creeLe: l.cree_le,
+});
+
 export const depuisService = (s: Service): LigneService => ({
   id: s.id,
   nom: s.nom,
@@ -138,10 +156,3 @@ export const depuisAgent = (a: Agent): LigneAgent => ({
   fonction: a.fonction,
   service_id: a.serviceId,
 });
-
-/** Découpe une liste en paquets d'au plus `taille` éléments. */
-export function enPaquets<T>(liste: readonly T[], taille: number): T[][] {
-  const paquets: T[][] = [];
-  for (let i = 0; i < liste.length; i += taille) paquets.push(liste.slice(i, i + taille));
-  return paquets;
-}

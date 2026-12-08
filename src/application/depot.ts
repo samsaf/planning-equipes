@@ -1,6 +1,6 @@
 /**
  * Le dépôt : tout ce que les cas d'usage demandent au stockage.
- * Deux réalisations : Supabase (src/infra) et la mémoire (tests).
+ * Deux réalisations : Postgres (src/infra/base) et la mémoire (tests).
  */
 import type { BesoinNonCouvert } from "../domaine/generateur";
 import type { Absence, Affectation, Creneau, Etat, Origine, Poste } from "../domaine/types";
@@ -49,7 +49,47 @@ export interface RapportGeneration {
   nonCouverts: BesoinNonCouvert[];
 }
 
+/** Une ligne du journal, telle que l'écran la lit. */
+export interface EvenementJournal {
+  id: string;
+  creeLe: string;
+  origine: Origine;
+  type: string;
+  message: string;
+  serviceId: string | null;
+  jour: string | null;
+  creneau: Creneau | null;
+}
+
+export interface RapportEnregistre {
+  id: string;
+  serviceId: string;
+  semaine: string;
+  affectationsCreees: number;
+  nonCouverts: BesoinNonCouvert[];
+  creeLe: string;
+}
+
+export const TAILLE_DU_JOURNAL = 40;
+export const NOMBRE_DE_RAPPORTS = 30;
+
+/**
+ * Tout ce qu'un écran affiche, lu en une fois. `version` change à chaque écriture :
+ * un écran ouvert la surveille et ne relit le reste que lorsqu'elle a bougé.
+ */
+export interface Instantane {
+  version: number;
+  etat: Etat;
+  /** Les derniers événements, le plus récent d'abord. */
+  journal: EvenementJournal[];
+  /** Les derniers rapports de génération des semaines de la fenêtre, le plus récent d'abord. */
+  rapports: RapportEnregistre[];
+}
+
 export interface Depot {
+  /** Le numéro de la dernière écriture. Ne décroît jamais. */
+  version(): Promise<number>;
+  lireInstantane(fenetre: Fenetre): Promise<Instantane>;
   /** Services, effectifs et agents en entier ; affectations et absences de la fenêtre. */
   chargerEtat(fenetre: Fenetre): Promise<Etat>;
   trouverAffectation(id: string): Promise<Affectation | null>;

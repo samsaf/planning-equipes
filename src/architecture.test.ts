@@ -61,16 +61,20 @@ describe("architecture", () => {
   it("seul regles.ts définit les horaires des créneaux", () => {
     expect(fautifs(/\bHORAIRES\b\s*(:[^=]*)?=[^=]/)).toEqual([]);
   });
-  it("la clé de service ne quitte pas le serveur", () => {
-    // Un seul module la lit, et il est marqué « server-only ».
-    expect(fautifs(/SUPABASE_SERVICE_ROLE_KEY/, fichiers)).toEqual(["infra/supabase/serveur.ts"]);
-    const serveur = fichiers.find((f) => f.nom === "infra/supabase/serveur.ts");
+  it("la connexion à la base ne quitte pas le serveur", () => {
+    // Un seul module lit la chaîne de connexion, et il est marqué « server-only ».
+    expect(fautifs(/process\.env\.(DATABASE_URL|POSTGRES|PG)/, fichiers)).toEqual(["infra/base/serveur.ts"]);
+    const serveur = fichiers.find((f) => f.nom === "infra/base/serveur.ts");
     expect(serveur?.texte).toMatch(/^import "server-only";$/m);
     expect(fichiers.find((f) => f.nom === "infra/http.ts")?.texte).toMatch(/^import "server-only";$/m);
 
-    // Aucun composant client, ni rien sous composants/, n'importe le serveur.
+    // Seuls ce module et le dépôt Postgres touchent au pilote de la base.
+    expect(fautifs(/from "pg"/, fichiers).sort()).toEqual(["infra/base/depotPostgres.ts", "infra/base/serveur.ts"]);
+
+    // Aucun composant client, ni rien sous composants/, n'importe le serveur : l'écran lit par l'API.
     const cotesClient = fichiers.filter((f) => /^\s*["']use client["']/.test(f.texte) || f.nom.startsWith("composants/"));
-    expect(fautifs(/infra\/(supabase\/serveur|supabase\/depotSupabase|http|acces)["']/, cotesClient)).toEqual([]);
+    expect(fautifs(/infra\/(base\/(serveur|depotPostgres|connexion)|http|acces)["']/, cotesClient)).toEqual([]);
+    expect(fautifs(/from "pg"/, cotesClient)).toEqual([]);
     // Le serveur MCP non plus : il ne part pas au navigateur.
     expect(fautifs(/["'](@\/|(\.\.\/)+)mcp\//, cotesClient)).toEqual([]);
     // Seules les variables NEXT_PUBLIC_* sont lues côté client.
@@ -81,8 +85,8 @@ describe("architecture", () => {
     expect(fautifs(/MCP_TOKEN/, fichiers)).toEqual(["app/api/mcp/route.ts"]);
     const route = fichiers.find((f) => f.nom === "app/api/mcp/route.ts");
     expect(route?.texte).toMatch(/proteger\(serveur, \(\) => process\.env\.MCP_TOKEN\)/);
-    // Les outils ne connaissent que les cas d'usage : ni Supabase, ni variables d'environnement.
+    // Les outils ne connaissent que les cas d'usage : ni base de données, ni variables d'environnement.
     const outils = fichiers.filter((f) => f.nom.startsWith("mcp/"));
-    expect(fautifs(/supabase|process\.env/i, outils)).toEqual([]);
+    expect(fautifs(/infra\/base|from "pg"|process\.env/i, outils)).toEqual([]);
   });
 });

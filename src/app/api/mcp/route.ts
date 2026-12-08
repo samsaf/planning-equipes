@@ -1,10 +1,10 @@
 import { aujourdhuiAParis } from "@/infra/horloge";
-import { depotServeur } from "@/infra/supabase/serveur";
+import { depotServeur } from "@/infra/base/serveur";
 import { proteger } from "@/mcp/garde";
 import { creerServeurMcp } from "@/mcp/serveur";
 
-/** Une génération écrit par paquets espacés : on lui laisse le temps. */
-export const maxDuration = 60;
+/** Marge pour un démarrage à froid de la base. */
+export const maxDuration = 30;
 
 const serveur = creerServeurMcp(() => ({ depot: depotServeur(), aujourdhui: aujourdhuiAParis() }));
 

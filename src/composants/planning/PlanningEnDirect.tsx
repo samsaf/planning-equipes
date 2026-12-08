@@ -57,7 +57,7 @@ function useCaseVisee(serviceId: string): string | null {
   return visee;
 }
 
-/** L'écran Planning branché sur la base : lecture avec la clé publique, mises à jour en direct. */
+/** L'écran Planning branché sur l'API : lecture libre, mises à jour en direct. */
 export function PlanningEnDirect({ serviceId, lundi }: { serviceId: string; lundi: string }) {
   // Les règles regardent jusqu'à 5 jours avant et après : une semaine de marge de chaque côté.
   const direct = usePlanningEnDirect(ajouterJours(lundi, -7), ajouterJours(lundi, 13));

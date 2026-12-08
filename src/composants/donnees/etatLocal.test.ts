@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Affectation, Etat } from "../../domaine/types";
-import { avecAbsence, avecAffectation, enTete, sansAbsence, sansAffectation } from "./etatLocal";
+import { avecAbsence, avecAffectation, casesChangees, enTete, sansAbsence, sansAffectation } from "./etatLocal";
 
 const vide: Etat = { services: [], effectifs: [], agents: [], affectations: [], absences: [] };
 const poste = (id: string, agentId: string, jour: string, creneau: Affectation["creneau"] = "matin"): Affectation => ({
@@ -42,5 +42,53 @@ describe("état affiché", () => {
     const journal = [{ id: "2" }, { id: "1" }];
     expect(enTete(journal, { id: "3" }, 2)).toEqual([{ id: "3" }, { id: "2" }]);
     expect(enTete(journal, { id: "1" }, 5)).toEqual([{ id: "1" }, { id: "2" }]);
+  });
+
+  describe("cases changées entre deux lectures", () => {
+    const etat = (affectations: Etat["affectations"]): Etat => ({
+      services: [],
+      effectifs: [],
+      agents: [],
+      affectations,
+      absences: [],
+    });
+    const poste = (id: string, agentId: string, jour: string, creneau: "matin" | "apres_midi" | "nuit", serviceId = "chirurgie") => ({
+      id,
+      agentId,
+      serviceId,
+      jour,
+      creneau,
+    });
+
+    it("rien n'a changé : aucune case", () => {
+      const avant = etat([poste("1", "marie", "2026-12-09", "matin"), poste("2", "paul", "2026-12-09", "nuit")]);
+      const apres = etat([poste("2", "paul", "2026-12-09", "nuit"), poste("1", "marie", "2026-12-09", "matin")]);
+      expect(casesChangees(avant, apres)).toEqual([]);
+    });
+
+    it("une arrivée ou un départ désigne la case concernée", () => {
+      const avant = etat([poste("1", "marie", "2026-12-09", "matin")]);
+      const apres = etat([poste("1", "marie", "2026-12-09", "matin"), poste("2", "emma", "2026-12-09", "matin")]);
+      expect(casesChangees(avant, apres)).toEqual(["chirurgie|2026-12-09|matin"]);
+      expect(casesChangees(apres, avant)).toEqual(["chirurgie|2026-12-09|matin"]);
+    });
+
+    it("un déplacement désigne la case quittée et la case rejointe", () => {
+      const avant = etat([poste("1", "paul", "2026-12-09", "apres_midi")]);
+      const apres = etat([poste("1", "paul", "2026-12-09", "matin")]);
+      expect(casesChangees(avant, apres).sort()).toEqual(["chirurgie|2026-12-09|apres_midi", "chirurgie|2026-12-09|matin"]);
+    });
+
+    it("un remplacement dans la même case la désigne, même si l'effectif ne change pas", () => {
+      const avant = etat([poste("1", "marie", "2026-12-09", "matin")]);
+      const apres = etat([poste("9", "emma", "2026-12-09", "matin")]);
+      expect(casesChangees(avant, apres)).toEqual(["chirurgie|2026-12-09|matin"]);
+    });
+
+    it("le même agent réécrit sous un autre identifiant ne compte pas comme un changement", () => {
+      const avant = etat([poste("local-1", "marie", "2026-12-09", "matin")]);
+      const apres = etat([poste("6f1c", "marie", "2026-12-09", "matin")]);
+      expect(casesChangees(avant, apres)).toEqual([]);
+    });
   });
 });

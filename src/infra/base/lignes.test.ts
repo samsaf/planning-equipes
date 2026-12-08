@@ -3,11 +3,12 @@ import { AGENTS_DEMO, SERVICES_DEMO } from "../../demo/jeuDeDemo";
 import {
   depuisAgent,
   depuisService,
-  enPaquets,
   versAbsence,
   versAffectation,
   versAgent,
   versEffectif,
+  versEvenement,
+  versRapport,
   versService,
 } from "./lignes";
 
@@ -56,8 +57,44 @@ describe("lignes de la base", () => {
     });
   });
 
-  it("découpe en paquets", () => {
-    expect(enPaquets([1, 2, 3, 4, 5], 2)).toEqual([[1, 2], [3, 4], [5]]);
-    expect(enPaquets([], 3)).toEqual([]);
+  it("traduit une ligne du journal et un rapport de génération", () => {
+    expect(
+      versEvenement({
+        id: "e1",
+        cree_le: "2026-12-08T09:30:00+00:00",
+        origine: "mcp",
+        type: "affectation",
+        message: "Emma PETIT affectée.",
+        service_id: "chirurgie",
+        jour: "2026-12-09",
+        creneau: "matin",
+      }),
+    ).toEqual({
+      id: "e1",
+      creeLe: "2026-12-08T09:30:00+00:00",
+      origine: "mcp",
+      type: "affectation",
+      message: "Emma PETIT affectée.",
+      serviceId: "chirurgie",
+      jour: "2026-12-09",
+      creneau: "matin",
+    });
+    expect(
+      versRapport({
+        id: "r1",
+        service_id: "chirurgie",
+        semaine: "2026-12-14",
+        affectations_creees: 48,
+        non_couverts: null as never,
+        cree_le: "2026-12-08T09:31:00+00:00",
+      }),
+    ).toEqual({
+      id: "r1",
+      serviceId: "chirurgie",
+      semaine: "2026-12-14",
+      affectationsCreees: 48,
+      nonCouverts: [],
+      creeLe: "2026-12-08T09:31:00+00:00",
+    });
   });
 });

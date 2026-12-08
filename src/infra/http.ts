@@ -5,7 +5,7 @@ import type { Echec } from "../application/casDUsage";
 import type { Depot } from "../application/depot";
 import { NOM_DU_COOKIE, accesValide } from "./acces";
 import { statutHttp } from "./statut";
-import { depotServeur } from "./supabase/serveur";
+import { depotServeur } from "./base/serveur";
 
 export type Corps = Record<string, unknown>;
 

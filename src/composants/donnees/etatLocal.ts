@@ -1,6 +1,6 @@
 /**
- * Mises à jour de l'état affiché, une ligne à la fois : c'est ce que le temps réel
- * envoie. Fonctions pures, sans règle métier.
+ * Mises à jour de l'état affiché : l'affichage immédiat d'une action de l'écran, puis la
+ * comparaison de deux lectures du serveur. Fonctions pures, sans règle métier.
  */
 import type { Absence, Affectation, Etat } from "../../domaine/types";
 
@@ -33,4 +33,26 @@ export function sansAbsence(etat: Etat, id: string): Etat {
 /** Ajoute en tête, sans doublon, en gardant au plus `maximum` éléments. */
 export function enTete<T extends { id: string }>(liste: readonly T[], element: T, maximum: number): T[] {
   return [element, ...liste.filter((e) => e.id !== element.id)].slice(0, maximum);
+}
+
+/** La clé d'une case de la grille : « service|jour|créneau ». */
+export const cleDeCase = (poste: { serviceId: string; jour: string; creneau: string }): string =>
+  `${poste.serviceId}|${poste.jour}|${poste.creneau}`;
+
+/**
+ * Les cases dont l'équipe a changé entre deux lectures : c'est elles que l'écran met en
+ * évidence. On compare qui est en poste, pas les identifiants des lignes.
+ */
+export function casesChangees(avant: Etat, apres: Etat): string[] {
+  const equipes = (etat: Etat) => {
+    const parCase = new Map<string, string[]>();
+    for (const a of etat.affectations) {
+      const cle = cleDeCase(a);
+      parCase.set(cle, [...(parCase.get(cle) ?? []), a.agentId]);
+    }
+    return new Map([...parCase].map(([cle, agents]) => [cle, agents.sort().join(",")]));
+  };
+  const hier = equipes(avant);
+  const maintenant = equipes(apres);
+  return [...new Set([...hier.keys(), ...maintenant.keys()])].filter((cle) => hier.get(cle) !== maintenant.get(cle));
 }
