@@ -71,7 +71,18 @@ describe("architecture", () => {
     // Aucun composant client, ni rien sous composants/, n'importe le serveur.
     const cotesClient = fichiers.filter((f) => /^\s*["']use client["']/.test(f.texte) || f.nom.startsWith("composants/"));
     expect(fautifs(/infra\/(supabase\/serveur|supabase\/depotSupabase|http|acces)["']/, cotesClient)).toEqual([]);
+    // Le serveur MCP non plus : il ne part pas au navigateur.
+    expect(fautifs(/["'](@\/|(\.\.\/)+)mcp\//, cotesClient)).toEqual([]);
     // Seules les variables NEXT_PUBLIC_* sont lues côté client.
     expect(fautifs(/process\.env\.(?!NEXT_PUBLIC_|NODE_ENV)/, cotesClient)).toEqual([]);
+  });
+
+  it("le jeton du serveur MCP n'est lu qu'à l'entrée de sa route, et n'y est pas écrit", () => {
+    expect(fautifs(/MCP_TOKEN/, fichiers)).toEqual(["app/api/mcp/route.ts"]);
+    const route = fichiers.find((f) => f.nom === "app/api/mcp/route.ts");
+    expect(route?.texte).toMatch(/proteger\(serveur, \(\) => process\.env\.MCP_TOKEN\)/);
+    // Les outils ne connaissent que les cas d'usage : ni Supabase, ni variables d'environnement.
+    const outils = fichiers.filter((f) => f.nom.startsWith("mcp/"));
+    expect(fautifs(/supabase|process\.env/i, outils)).toEqual([]);
   });
 });

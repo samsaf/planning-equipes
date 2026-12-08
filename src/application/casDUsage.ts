@@ -189,6 +189,17 @@ export interface PosteEnSousEffectif {
   manques: string[];
 }
 
+function sousEffectifsDuService(etat: Etat, serviceId: string, lundi: string): PosteEnSousEffectif[] {
+  return calculerCouverture(etat, serviceId, lundi)
+    .filter((c) => c.manqueTotal > 0)
+    .map((c) => ({
+      jour: c.poste.jour,
+      creneau: c.poste.creneau,
+      niveau: c.niveau,
+      manques: alertesDuPoste(etat, c.poste).map((a) => a.message),
+    }));
+}
+
 export async function postesEnSousEffectif(
   depot: Depot,
   demande: { service: string; semaine: string },
@@ -199,15 +210,41 @@ export async function postesEnSousEffectif(
   const repere = trouverService(etat.services, demande.service);
   if ("introuvable" in repere) return introuvable(repere.introuvable);
 
-  const postes = calculerCouverture(etat, repere.trouve.id, lundi)
-    .filter((c) => c.manqueTotal > 0)
-    .map((c) => ({
-      jour: c.poste.jour,
-      creneau: c.poste.creneau,
-      niveau: c.niveau,
-      manques: alertesDuPoste(etat, c.poste).map((a) => a.message),
-    }));
+  const postes = sousEffectifsDuService(etat, repere.trouve.id, lundi);
   return { ok: true, service: repere.trouve.nom, semaine: lundi, libelle: `semaine ${formaterSemaine(lundi)}`, postes };
+}
+
+export interface SousEffectifsDeLaSemaine {
+  semaine: string;
+  libelle: string;
+  /** Un service demandé, ou tous quand aucun n'est précisé — y compris ceux où rien ne manque. */
+  services: { service: string; postes: PosteEnSousEffectif[] }[];
+  total: number;
+}
+
+/** Les postes sous leur minimum, pour un service ou pour toute la clinique. */
+export async function sousEffectifsDeLaSemaine(
+  depot: Depot,
+  demande: { service?: string; semaine: string },
+): Promise<Resultat<SousEffectifsDeLaSemaine>> {
+  if (!estUnJour(demande.semaine)) return invalide(`« ${demande.semaine} » n'est pas une date (AAAA-MM-JJ).`);
+  const lundi = lundiDe(demande.semaine);
+  const etat = await depot.chargerEtat(fenetre(lundi));
+
+  let concernes = etat.services;
+  if (demande.service?.trim()) {
+    const repere = trouverService(etat.services, demande.service);
+    if ("introuvable" in repere) return introuvable(repere.introuvable);
+    concernes = [repere.trouve];
+  }
+  const services = concernes.map((s) => ({ service: s.nom, postes: sousEffectifsDuService(etat, s.id, lundi) }));
+  return {
+    ok: true,
+    semaine: lundi,
+    libelle: `semaine ${formaterSemaine(lundi)}`,
+    services,
+    total: services.reduce((somme, s) => somme + s.postes.length, 0),
+  };
 }
 
 export interface AgentDisponible {

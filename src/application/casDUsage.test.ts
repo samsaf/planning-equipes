@@ -12,6 +12,7 @@ import {
   postesEnSousEffectif,
   reinitialiserDemo,
   retirer,
+  sousEffectifsDeLaSemaine,
   type Echec,
 } from "./casDUsage";
 import { ConflitDEcriture, type NouvelleAffectation } from "./depot";
@@ -336,6 +337,30 @@ describe("postes en sous-effectif", () => {
         { jour: "2026-12-11", creneau: "nuit", niveau: "critique", manques: ["Chirurgie 4e, vendredi 11 décembre, nuit : aucun IDE pour 1 requis."] },
       ],
     });
+  });
+});
+
+describe("sous-effectifs de la semaine", () => {
+  it("sans service, parcourt toute la clinique, y compris les services où rien ne manque", async () => {
+    const resultat = await sousEffectifsDeLaSemaine(depot, { semaine: "2026-12-13" });
+    if (!resultat.ok) throw new Error("résultat attendu");
+    expect(resultat).toMatchObject({ semaine: SEMAINE, libelle: "semaine du 7 au 13 décembre 2026" });
+    expect(resultat.services.map((s) => s.service)).toEqual(["Chirurgie 4e", "Médecine", "Ambulatoire"]);
+    expect(resultat.services[0].postes.map((p) => `${p.jour} ${p.creneau}`)).toEqual(["2026-12-10 apres_midi", "2026-12-11 nuit"]);
+    expect(resultat.total).toBe(resultat.services.reduce((somme, s) => somme + s.postes.length, 0));
+  });
+
+  it("avec un service, s'y limite et donne le même résultat que la lecture par service", async () => {
+    const tous = await sousEffectifsDeLaSemaine(depot, { service: "Chirurgie", semaine: SEMAINE });
+    const un = await postesEnSousEffectif(depot, { service: "chirurgie", semaine: SEMAINE });
+    if (!tous.ok || !un.ok) throw new Error("résultats attendus");
+    expect(tous.services).toEqual([{ service: "Chirurgie 4e", postes: un.postes }]);
+    expect(tous.total).toBe(2);
+  });
+
+  it("refuse un service inconnu ou une date mal écrite", async () => {
+    expect(await sousEffectifsDeLaSemaine(depot, { service: "urgences", semaine: SEMAINE })).toMatchObject({ ok: false, motif: "introuvable" });
+    expect(await sousEffectifsDeLaSemaine(depot, { semaine: "lundi" })).toMatchObject({ ok: false, motif: "invalide" });
   });
 });
 

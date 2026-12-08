@@ -1,0 +1,20 @@
+Étape 14 — serveur MCP, preuve locale (http://localhost:3000/api/mcp), 2026-12-08
+
+1. Sans jeton :
+   {"ok":false,"motif":"acces","message":"Jeton manquant ou invalide : en-tête « Authorization: Bearer <jeton> » attendu."}
+   HTTP 401 · WWW-Authenticate: Bearer realm="planning-equipes"
+
+2. Mauvais jeton :
+   HTTP 401
+
+3. Bon jeton (MCP_TOKEN de .env.local, non reproduit ici), tools/list :
+   - planning (lecture seule) service, semaine
+   - postes_en_sous_effectif (lecture seule) service, semaine
+   - agents_disponibles (lecture seule) poste, fonction
+   - affecter (écrit) agent, poste
+   - retirer_affectation (écrit) agent, jour
+   - declarer_absence (écrit) agent, du, au, motif
+   - generer_planning (écrit) service, semaine
+
+4. Tests : npx vitest run → 346 tests verts (20 fichiers), dont src/mcp : outils (17), garde (4), serveur par le protocole JSON-RPC (7).
+   Les appels d'outils sur la vraie base restent à prouver une fois le projet Supabase créé.
