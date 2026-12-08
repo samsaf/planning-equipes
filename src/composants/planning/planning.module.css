@@ -1,0 +1,551 @@
+/* Écran Planning. Uniquement les tokens de la charte (design-system/tokens.css) :
+   angles droits pour les cases et les aplats, ni ombre ni dégradé, orange en accent. */
+
+/* ---------- Barre : services, semaines, action ---------- */
+.barre {
+  display: flex;
+  align-items: stretch;
+  gap: var(--espace-6);
+  border-bottom: var(--trait-filet) solid var(--filet);
+}
+.services {
+  display: flex;
+  align-items: stretch;
+  gap: var(--espace-6);
+}
+.service {
+  display: flex;
+  align-items: center;
+  padding: var(--espace-3) var(--espace-1);
+  font: var(--text-texte);
+  font-weight: 500;
+  color: var(--action);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+.service:hover {
+  border-bottom-color: var(--filet);
+}
+.service[aria-current="page"] {
+  color: var(--texte);
+  border-bottom-color: var(--accent);
+}
+.semaines {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+}
+.semaines a {
+  text-decoration: underline;
+  white-space: nowrap;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+  padding-bottom: var(--espace-2);
+}
+
+/* ---------- Bandeau : état de la semaine, refus, alertes, actions reçues ---------- */
+.bandeau {
+  display: flex;
+  align-items: baseline;
+  gap: var(--espace-3);
+  /* Deux lignes réservées : la grille ne bouge pas quand un message arrive. */
+  min-height: calc(2lh + 2 * var(--espace-3) + 2 * var(--trait-filet));
+  margin: var(--espace-4) 0;
+  padding: var(--espace-3) var(--espace-4);
+  border: var(--trait-filet) solid var(--filet);
+  border-left: var(--espace-1) solid var(--filet);
+  background: var(--surface);
+  color: var(--texte);
+}
+.bandeau[data-ton="refus"] {
+  border-left-color: var(--erreur);
+}
+.bandeau[data-ton="alerte"] {
+  border-left-color: var(--accent);
+}
+.bandeau[data-ton="info"] {
+  border-left-color: var(--action);
+}
+.bandeauTitre {
+  font: var(--text-texte-fort);
+  white-space: nowrap;
+}
+.bandeau[data-ton="refus"] .bandeauTitre {
+  color: var(--erreur);
+}
+.bandeauTexte {
+  margin: 0;
+  flex: 1;
+}
+.bandeauSuite {
+  margin-left: auto;
+  white-space: nowrap;
+  font: var(--text-legende);
+  color: var(--texte-secondaire);
+}
+
+/* ---------- Disposition ---------- */
+.corps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 296px;
+  gap: var(--espace-6);
+  align-items: start;
+}
+.principal {
+  min-width: 0;
+}
+
+/* ---------- Grille ---------- */
+.grille {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.grille th,
+.grille td {
+  border: var(--trait-filet) solid var(--filet);
+  vertical-align: top;
+  text-align: left;
+}
+.colCreneau {
+  width: 112px;
+}
+.jour,
+.creneau,
+.coin {
+  background: var(--surface-grise);
+  color: var(--texte);
+  padding: var(--espace-2);
+  font-weight: 400;
+}
+.jour {
+  font: var(--text-nom);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.jour[data-aujourdhui="true"] {
+  background: var(--action);
+  color: var(--sur-action);
+  border-color: var(--action);
+}
+.jourNote {
+  display: block;
+  font: var(--text-coordonnees);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.creneauNom {
+  display: block;
+  font: var(--text-nom);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.creneauHoraires {
+  display: block;
+  font: var(--text-legende);
+  color: var(--texte-secondaire);
+  white-space: nowrap;
+}
+
+.case {
+  position: relative;
+  padding: 0;
+  background: var(--surface);
+  /* Le cadre de mise en évidence est toujours là, transparent : rien ne bouge quand il s'allume. */
+  outline: var(--trait-cadre) solid transparent;
+  outline-offset: -2px;
+  transition: outline-color 0.3s ease-out;
+}
+.case[data-niveau="incomplet"],
+.case[data-niveau="critique"] {
+  outline-color: var(--accent);
+}
+.case[data-niveau="ferme"] {
+  background: var(--surface-grise);
+  color: var(--texte-secondaire);
+  font: var(--text-legende);
+}
+.case[data-recent="true"] {
+  outline-color: var(--action);
+  outline-width: 3px;
+  outline-offset: -3px;
+  transition: none;
+}
+/* Une cellule de tableau ne peut pas servir de repère de largeur : c'est ce bloc qui le fait. */
+.contenu {
+  padding: 6px;
+  container-type: inline-size;
+}
+
+/* Bandeau orange en tête de case : un aplat à angles droits, texte noir (7:1). */
+.caseAlerte {
+  margin: -6px -6px 6px;
+  padding: 2px 6px;
+  background: var(--accent);
+  color: var(--noir-100);
+  font: var(--text-coordonnees);
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.groupe + .groupe {
+  margin-top: var(--espace-2);
+}
+.compteur {
+  margin: 0 0 2px;
+  font: var(--text-coordonnees);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texte-secondaire);
+}
+.compteur[data-manque="true"] {
+  color: var(--texte);
+  font-weight: 700;
+}
+.compteur[data-aucun="true"] {
+  color: var(--erreur);
+  font-weight: 700;
+}
+.agents {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.agent {
+  display: block;
+  width: 100%;
+  padding: 2px 5px;
+  border: var(--trait-filet) solid var(--filet);
+  border-radius: var(--rayon-doux);
+  background: var(--surface);
+  color: var(--texte);
+  font: var(--text-nom);
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.agent[data-genere="true"] {
+  border-left: 3px solid var(--action);
+}
+.nomLong {
+  display: none;
+}
+@container (min-width: 150px) {
+  .nomCourt {
+    display: none;
+  }
+  .nomLong {
+    display: inline;
+  }
+}
+.vacant {
+  display: block;
+  padding: 2px 5px;
+  border: var(--trait-filet) dashed var(--bordure-champ);
+  border-radius: var(--rayon-doux);
+  color: var(--texte-secondaire);
+  font: var(--text-legende);
+  line-height: 20px;
+}
+
+.legende {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-6);
+  margin: var(--espace-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font: var(--text-legende);
+  color: var(--texte-secondaire);
+}
+.legende li {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+}
+.legendeAgent {
+  width: 28px;
+  height: 14px;
+  border: var(--trait-filet) solid var(--filet);
+  border-radius: var(--rayon-doux);
+}
+.legendeAgent[data-genere="true"] {
+  border-left: 3px solid var(--action);
+}
+.legendeCadre {
+  width: 28px;
+  height: 14px;
+  outline: var(--trait-cadre) solid var(--accent);
+  outline-offset: -2px;
+}
+.legendeVacant {
+  width: 28px;
+  height: 14px;
+  border: var(--trait-filet) dashed var(--bordure-champ);
+  border-radius: var(--rayon-doux);
+}
+
+/* ---------- Titres de bloc ---------- */
+.titreBloc {
+  margin: 0 0 var(--espace-3);
+  font: var(--text-sous-titre);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--action);
+}
+
+/* ---------- Équipe ---------- */
+.equipe {
+  border: var(--trait-filet) solid var(--filet);
+  padding: var(--espace-4);
+}
+.fonction {
+  display: flex;
+  justify-content: space-between;
+  margin: var(--espace-4) 0 var(--espace-1);
+  padding-bottom: var(--espace-1);
+  border-bottom: var(--trait-filet) solid var(--filet);
+  font: var(--text-coordonnees);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texte-secondaire);
+}
+.titreBloc + .fonction {
+  margin-top: 0;
+}
+.membres {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.membre {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--espace-2);
+  align-items: baseline;
+  padding: 3px 0;
+}
+.membreNom {
+  font: var(--text-nom);
+  color: var(--texte);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.membreCharge {
+  font: var(--text-legende);
+  color: var(--texte-secondaire);
+  white-space: nowrap;
+}
+.membreAbsence {
+  grid-column: 1 / -1;
+  font: var(--text-legende);
+  color: var(--texte-secondaire);
+}
+
+/* ---------- Journal ---------- */
+.journal {
+  margin-top: var(--espace-8);
+}
+.entrees {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: var(--trait-filet) solid var(--filet);
+}
+.entree {
+  display: grid;
+  grid-template-columns: 64px 132px minmax(0, 1fr);
+  column-gap: var(--espace-3);
+  align-items: baseline;
+  padding: var(--espace-2) 0;
+  border-bottom: var(--trait-filet) solid var(--filet);
+}
+.entreeHeure {
+  font: var(--text-legende);
+  color: var(--texte-secondaire);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.entreeMessage {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+}
+.vide {
+  margin: 0;
+  padding: var(--espace-3) 0;
+  font: var(--text-legende);
+  color: var(--texte-secondaire);
+}
+
+/* ---------- États de l'écran ---------- */
+.etat {
+  margin: var(--espace-6) 0;
+  max-width: 640px;
+}
+.etat p {
+  margin: 0 0 var(--espace-4);
+}
+
+/* ---------- Glisser-déposer ---------- */
+button.agent {
+  cursor: default;
+}
+.agent[data-saisissable="true"],
+.poignee {
+  cursor: grab;
+  touch-action: none;
+}
+.agent[data-saisissable="true"]:hover {
+  border-color: var(--bordure-champ);
+}
+.agent[data-tenu="true"],
+.poignee[data-tenu="true"] {
+  opacity: 0.35;
+}
+.poignee {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+}
+.poignee:hover {
+  color: var(--action);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Ce qu'on tient : le nom entier, cerné de bleu. */
+.fantome {
+  display: inline-block;
+  padding: 3px var(--espace-2);
+  border: var(--trait-cadre) solid var(--action);
+  border-radius: var(--rayon-doux);
+  background: var(--surface);
+  color: var(--texte);
+  font: var(--text-nom);
+  white-space: nowrap;
+  cursor: grabbing;
+}
+/* Cases interdites pour l'agent tenu : grisées. */
+.case[data-interdit="true"] {
+  background: var(--surface-grise);
+}
+.case[data-interdit="true"] .contenu {
+  opacity: 0.4;
+}
+.case[data-survol="permis"] {
+  outline-color: var(--action);
+  outline-width: 3px;
+  outline-offset: -3px;
+  transition: none;
+}
+.case[data-survol="interdit"] {
+  outline-color: var(--erreur);
+  outline-width: 3px;
+  outline-offset: -3px;
+  transition: none;
+}
+.equipe {
+  outline: var(--trait-cadre) dashed transparent;
+  outline-offset: -2px;
+}
+.equipe[data-cible="true"] {
+  outline-color: var(--bordure-champ);
+}
+.equipe[data-survol="true"] {
+  outline-style: solid;
+  outline-color: var(--action);
+}
+.equipeConsigne {
+  margin: 0 0 var(--espace-3);
+  font: var(--text-legende);
+  color: var(--texte-secondaire);
+  /* La ligne est toujours là : l'équipe ne bouge pas quand on commence à glisser. */
+  visibility: hidden;
+}
+.equipeConsigne[data-visible="true"] {
+  visibility: visible;
+}
+.membreActions {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Grand écran, vidéoprojecteur : tout est écrit plus gros ---------- */
+@media (min-width: 1600px) {
+  .corps {
+    grid-template-columns: minmax(0, 1fr) 368px;
+  }
+  .colCreneau {
+    width: 140px;
+  }
+  .service {
+    font-size: 18px;
+  }
+  .jour,
+  .creneauNom {
+    font-size: 17px;
+    line-height: 24px;
+  }
+  .jourNote,
+  .creneauHoraires {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .compteur,
+  .caseAlerte,
+  .fonction {
+    font-size: 13px;
+    line-height: 20px;
+  }
+  .agent {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .vacant {
+    font-size: 15px;
+    line-height: 24px;
+  }
+  .membreNom,
+  .fantome {
+    font-size: 17px;
+    line-height: 26px;
+  }
+  .membreCharge,
+  .membreAbsence,
+  .entreeHeure,
+  .legende,
+  .bandeauSuite {
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .bandeau,
+  .bandeauTitre {
+    font-size: 18px;
+    line-height: 26px;
+  }
+  .entree {
+    grid-template-columns: 80px 148px minmax(0, 1fr);
+  }
+  .entreeMessage {
+    font-size: 17px;
+    line-height: 26px;
+  }
+}
