@@ -89,3 +89,13 @@ export function formaterPeriode(du: string, au: string): string {
   const debut = memeMois ? `${nomDuJour(du)} ${quantieme(du)}` : formaterJour(du);
   return `du ${debut} au ${formaterJour(au)}`;
 }
+
+/** « du 7 au 13 décembre 2026 », « du 30 novembre au 6 décembre 2026 », « du 28 décembre 2026 au 3 janvier 2027 ». */
+export function formaterSemaine(lundi: string): string {
+  const dimanche = ajouterJours(lundi, 6);
+  const annee = (jour: string) => jour.slice(0, 4);
+  const fin = `${quantieme(dimanche)} ${nomDuMois(dimanche)} ${annee(dimanche)}`;
+  if (lundi.slice(0, 7) === dimanche.slice(0, 7)) return `du ${quantieme(lundi)} au ${fin}`;
+  if (annee(lundi) === annee(dimanche)) return `du ${quantieme(lundi)} ${nomDuMois(lundi)} au ${fin}`;
+  return `du ${quantieme(lundi)} ${nomDuMois(lundi)} ${annee(lundi)} au ${fin}`;
+}

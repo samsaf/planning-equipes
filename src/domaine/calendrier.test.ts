@@ -4,6 +4,7 @@ import {
   ecartEnJours,
   formaterJour,
   formaterPeriode,
+  formaterSemaine,
   jourSemaine,
   joursDeLaSemaine,
   lundiDe,
@@ -52,5 +53,23 @@ describe("calendrier", () => {
     expect(formaterPeriode("2026-11-30", "2026-12-01")).toBe(
       "du lundi 30 novembre au mardi 1er décembre",
     );
+  });
+});
+
+describe("le libellé d'une semaine", () => {
+  it("ne répète ni le mois ni l'année quand ils sont communs", () => {
+    expect(formaterSemaine("2026-12-07")).toBe("du 7 au 13 décembre 2026");
+  });
+
+  it("nomme les deux mois quand la semaine en chevauche deux", () => {
+    expect(formaterSemaine("2026-11-30")).toBe("du 30 novembre au 6 décembre 2026");
+    expect(formaterSemaine("2026-05-25")).toBe("du 25 au 31 mai 2026");
+    expect(formaterSemaine("2026-06-29")).toBe("du 29 juin au 5 juillet 2026");
+  });
+
+  it("donne les deux années au passage du nouvel an, et écrit « 1er »", () => {
+    expect(formaterSemaine("2026-12-28")).toBe("du 28 décembre 2026 au 3 janvier 2027");
+    expect(formaterSemaine("2027-01-25")).toBe("du 25 au 31 janvier 2027");
+    expect(formaterSemaine("2027-02-01")).toBe("du 1er au 7 février 2027");
   });
 });

@@ -1,8 +1,6 @@
+import { redirect } from "next/navigation";
+
+/** L'accueil est le planning de la semaine en cours : `src/proxy.ts` y renvoie avant le rendu. */
 export default function Accueil() {
-  return (
-    <main>
-      <h1>Planning des équipes</h1>
-      <p>Démonstration — données fictives.</p>
-    </main>
-  );
+  redirect("/planning");
 }

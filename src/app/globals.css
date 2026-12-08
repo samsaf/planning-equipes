@@ -1,4 +1,41 @@
-html,
+/* Réglages d'application. Les couleurs, typographies et espacements viennent
+   tous de design-system/tokens.css ; rien n'est redéfini ici. */
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  margin: 0;
+  font: var(--text-texte);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Focus clavier de la charte sur tout élément interactif : 2 px plein, décalé de 2 px. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: var(--trait-cadre) solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Texte réservé aux lecteurs d'écran. */
+.hors-ecran {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

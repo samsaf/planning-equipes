@@ -1,0 +1,100 @@
+/* Cadre commun : en-tête, navigation, pied de page.
+   Uniquement les tokens de la charte (design-system/tokens.css). */
+
+.page {
+  min-width: 1280px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- En-tête ---------- */
+.entete {
+  display: flex;
+  align-items: stretch;
+  gap: var(--espace-8);
+  padding: 0 var(--espace-8);
+  background: var(--surface);
+  border-bottom: var(--trait-filet) solid var(--filet);
+}
+
+.marque {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+.marque:focus-visible,
+.lien:focus-visible {
+  outline: var(--trait-cadre) solid var(--focus);
+  outline-offset: -2px;
+}
+
+.navigation {
+  display: flex;
+  align-items: stretch;
+  gap: var(--espace-6);
+}
+
+.lien {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--espace-1);
+  font: var(--text-sous-titre);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--action);
+  /* L'emplacement du soulignement est réservé : rien ne bouge quand l'onglet devient actif. */
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+}
+.lien:hover {
+  border-bottom-color: var(--filet);
+}
+.lien[aria-current="page"] {
+  color: var(--texte);
+  border-bottom-color: var(--accent);
+}
+
+.mentions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--espace-4);
+}
+
+.acces {
+  font: var(--text-legende);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--texte-secondaire);
+  white-space: nowrap;
+}
+.accesActif {
+  color: var(--texte);
+  font-weight: 700;
+}
+
+/* ---------- Contenu ---------- */
+.contenu {
+  flex: 1;
+  padding: 0 var(--espace-8) var(--espace-12);
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espace-6);
+  padding: var(--espace-4) var(--espace-8);
+  border-top: var(--trait-filet) solid var(--filet);
+  color: var(--texte-secondaire);
+}
+.signature {
+  margin: 0;
+}
+.note {
+  margin: 0;
+  font: var(--text-legende);
+}
