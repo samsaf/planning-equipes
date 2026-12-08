@@ -161,14 +161,14 @@ Repos entre deux postes, calculé de la fin du premier au début du second :
   **Alors** accepté, 14 h de repos.
 - **Dans l'autre sens** — **Étant donné** Hugo LAMBERT affecté le mercredi 9, matin
   **Quand** on l'affecte le mardi 8, après-midi
-  **Alors** refus : le poste ajouté ne laisse que 10 h avant celui du mercredi.
+  **Alors** refus : « Repos insuffisant : Hugo LAMBERT terminerait le mardi 8 décembre à 21 h et reprend le mercredi 9 décembre à 7 h, soit 10 h de repos. Le minimum est de 11 h. »
 - **Seuil** — la fonction de calcul accepte exactement 11 h (≥ 11) et refuse 10 h 59. Aucun enchaînement des trois créneaux ne tombe sur 11 h ; le seuil est testé sur la fonction de calcul.
 
 #### `NUITS_CONSECUTIVES`
 
 - **Étant donné** Paul GIRARD de nuit les lundi 7, mardi 8 et mercredi 9
   **Quand** on l'affecte la nuit du jeudi 10
-  **Alors** refus : « Ce serait la 4e nuit consécutive de Paul GIRARD (du lundi 7 au jeudi 10 décembre). Le maximum est de 3. »
+  **Alors** refus : « Paul GIRARD enchaînerait 4 nuits consécutives, du lundi 7 au jeudi 10 décembre. Le maximum est de 3. »
 - **Étant donné** la même série, et jeudi 10 sans poste
   **Quand** on l'affecte la nuit du vendredi 11
   **Alors** accepté : une nouvelle série commence.
@@ -182,7 +182,7 @@ Un jour est travaillé dès qu'un poste y commence, quel que soit le créneau.
 
 - **Étant donné** Emma PETIT en poste du lundi 7 au vendredi 11 (5 jours)
   **Quand** on l'affecte le samedi 12
-  **Alors** refus : « Ce serait le 6e jour travaillé d'affilée pour Emma PETIT (du lundi 7 au samedi 12 décembre). Le maximum est de 5. »
+  **Alors** refus : « Emma PETIT travaillerait 6 jours d'affilée, du lundi 7 au samedi 12 décembre. Le maximum est de 5. »
 - **Étant donné** la même série, samedi 12 sans poste
   **Quand** on l'affecte le dimanche 13
   **Alors** accepté.
@@ -197,14 +197,14 @@ Un jour est travaillé dès qu'un poste y commence, quel que soit le créneau.
 
 - **Étant donné** Marie DUPONT absente du mercredi 9 au jeudi 10
   **Quand** on l'affecte le mercredi 9, matin
-  **Alors** refus : « Marie DUPONT est absente du mercredi 9 au jeudi 10 décembre. Un agent absent ne peut pas être affecté. »
+  **Alors** refus : « Marie DUPONT est en absence du mercredi 9 au jeudi 10 décembre. Un agent absent ne peut pas être affecté. »
 - **Quand** on l'affecte le vendredi 11, matin → accepté.
 
 #### `AUTRE_SERVICE`
 
 - **Étant donné** Lucas BERNARD, IDE rattaché à Médecine
   **Quand** on l'affecte en Chirurgie 4e le mardi 8, matin
-  **Alors** refus : « Lucas BERNARD est rattaché au service Médecine. Il ne peut pas être affecté en Chirurgie 4e. »
+  **Alors** refus : « Lucas BERNARD relève du service Médecine : pas d'affectation possible en Chirurgie 4e. »
 
 #### `POSTE_FERME`
 
