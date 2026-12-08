@@ -324,7 +324,7 @@ Paramètres communs :
 | `declarer_absence` | `agent`, `du`, `au`, `motif?` | Absence créée, postes libérés, sous-effectifs créés. |
 | `generer_planning` | `service`, `semaine` | Nombre d'affectations créées, places non couvertes avec leur explication. |
 
-Chaque résultat contient une phrase en français et les données structurées. Un refus métier est un résultat normal (`ok: false`, `regle`, `message`), pas une erreur de protocole : Claude peut citer la règle.
+Chaque résultat contient une phrase en français et les données structurées. Les outils sont décrits comme des données (`src/mcp/outils.ts`) et testés deux fois : directement sur un dépôt en mémoire, puis par le protocole JSON-RPC. Un refus métier est un résultat normal (`ok: false`, `regle`, `message`), pas une erreur de protocole : Claude peut citer la règle.
 
 `retirer_affectation` s'ajoute aux six outils demandés pour qu'on puisse corriger une affectation depuis Claude.
 
@@ -443,6 +443,7 @@ src/domaine/            pur : types, calendrier, regles, couverture, generateur,
 src/application/        cas d'usage (chargent, appellent le domaine, écrivent)
 src/infra/              clients Supabase (serveur / navigateur), accès par code
 src/app/                écrans, routes API, /api/mcp
+src/mcp/                serveur MCP : les sept outils, la garde par jeton
 src/composants/         composants de la charte portés + composants du planning
 supabase/migrations/    schéma versionné
 src/demo/               jeu de données de démonstration (fonction pure, testée)
