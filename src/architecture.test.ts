@@ -61,4 +61,17 @@ describe("architecture", () => {
   it("seul regles.ts définit les horaires des créneaux", () => {
     expect(fautifs(/\bHORAIRES\b\s*(:[^=]*)?=[^=]/)).toEqual([]);
   });
+  it("la clé de service ne quitte pas le serveur", () => {
+    // Un seul module la lit, et il est marqué « server-only ».
+    expect(fautifs(/SUPABASE_SERVICE_ROLE_KEY/, fichiers)).toEqual(["infra/supabase/serveur.ts"]);
+    const serveur = fichiers.find((f) => f.nom === "infra/supabase/serveur.ts");
+    expect(serveur?.texte).toMatch(/^import "server-only";$/m);
+    expect(fichiers.find((f) => f.nom === "infra/http.ts")?.texte).toMatch(/^import "server-only";$/m);
+
+    // Aucun composant client, ni rien sous composants/, n'importe le serveur.
+    const cotesClient = fichiers.filter((f) => /^\s*["']use client["']/.test(f.texte) || f.nom.startsWith("composants/"));
+    expect(fautifs(/infra\/(supabase\/serveur|supabase\/depotSupabase|http|acces)["']/, cotesClient)).toEqual([]);
+    // Seules les variables NEXT_PUBLIC_* sont lues côté client.
+    expect(fautifs(/process\.env\.(?!NEXT_PUBLIC_|NODE_ENV)/, cotesClient)).toEqual([]);
+  });
 });
