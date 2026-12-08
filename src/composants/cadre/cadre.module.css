@@ -98,3 +98,46 @@
   margin: 0;
   font: var(--text-legende);
 }
+
+/* ---------- Accès en écriture ---------- */
+.etatAcces {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-1);
+}
+
+/* Fenêtre de saisie du code : un encadré à angles droits, sans ombre. */
+.dialogue {
+  width: 480px;
+  max-width: calc(100vw - var(--espace-12));
+  padding: 0;
+  border: var(--trait-filet) solid var(--texte);
+  border-radius: var(--rayon-droit);
+  background: var(--surface);
+  color: var(--texte);
+}
+.dialogue::backdrop {
+  background: color-mix(in srgb, var(--noir-100) 55%, transparent);
+}
+.dialogueCorps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+  padding: var(--espace-8);
+}
+.dialogueTitre {
+  margin: 0;
+  font: var(--text-sous-titre);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--action);
+}
+.dialogueTexte {
+  margin: 0;
+}
+.dialogueActions {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+  margin-top: var(--espace-2);
+}

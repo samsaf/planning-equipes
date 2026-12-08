@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import "../../design-system/tokens.css";
 import "../../design-system/components/bundle.css";
 import "./globals.css";
+import { FournisseurAcces } from "@/composants/cadre/Acces";
 import { EnTete, PiedDePage } from "@/composants/cadre/EnTete";
 import { EtatAcces } from "@/composants/cadre/EtatAcces";
 import { Navigation } from "@/composants/cadre/Navigation";
@@ -18,19 +19,21 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="fr">
       <body>
-        <div className={styles.page}>
-          <EnTete
-            navigation={
-              // La navigation lit l'adresse : elle se résout après l'enveloppe statique.
-              <Suspense fallback={<nav className={styles.navigation} aria-label="Écrans" />}>
-                <Navigation />
-              </Suspense>
-            }
-            acces={<EtatAcces />}
-          />
-          <main className={styles.contenu}>{children}</main>
-          <PiedDePage />
-        </div>
+        <FournisseurAcces>
+          <div className={styles.page}>
+            <EnTete
+              navigation={
+                // La navigation lit l'adresse : elle se résout après l'enveloppe statique.
+                <Suspense fallback={<nav className={styles.navigation} aria-label="Écrans" />}>
+                  <Navigation />
+                </Suspense>
+              }
+              acces={<EtatAcces />}
+            />
+            <main className={styles.contenu}>{children}</main>
+            <PiedDePage />
+          </div>
+        </FournisseurAcces>
       </body>
     </html>
   );

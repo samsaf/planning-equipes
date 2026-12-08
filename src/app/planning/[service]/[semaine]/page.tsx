@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { TitrePage } from "@/composants/charte";
-import { estUnJour, formaterSemaine, lundiDe } from "@/domaine/calendrier";
+import { PlanningEnDirect } from "@/composants/planning/PlanningEnDirect";
+import { estUnJour, lundiDe } from "@/domaine/calendrier";
 
 async function Planning({ params }: Pick<PageProps<"/planning/[service]/[semaine]">, "params">) {
   const { service, semaine } = await params;
@@ -10,7 +11,7 @@ async function Planning({ params }: Pick<PageProps<"/planning/[service]/[semaine
   const lundi = lundiDe(semaine);
   if (lundi !== semaine) redirect(`/planning/${service}/${lundi}`);
 
-  return <TitrePage titre="Planning des équipes" sousTitre={`Semaine ${formaterSemaine(lundi)}`} />;
+  return <PlanningEnDirect serviceId={service} lundi={lundi} />;
 }
 
 export default function Page({ params }: PageProps<"/planning/[service]/[semaine]">) {
