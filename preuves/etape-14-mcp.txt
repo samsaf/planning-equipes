@@ -18,3 +18,15 @@
 
 4. Tests : npx vitest run → 346 tests verts (20 fichiers), dont src/mcp : outils (17), garde (4), serveur par le protocole JSON-RPC (7).
    Les appels d'outils sur la vraie base restent à prouver une fois le projet Supabase créé.
+
+Production (https://planning-equipes-three.vercel.app), même jour, avant la création de la base :
+
+5. Pages : /planning/chirurgie/2026-12-07 → 200 ; /couverture/2026-12-07 → 200 ; / → 307 vers le planning.
+6. POST /api/mcp sans jeton → HTTP 401
+   {"ok":false,"motif":"acces","message":"Jeton manquant ou invalide : en-tête « Authorization: Bearer <jeton> » attendu."}
+7. POST /api/mcp avec le jeton (variable MCP_TOKEN de Vercel), tools/list → HTTP 200 en 0,42 s, sept outils :
+   planning, postes_en_sous_effectif, agents_disponibles, affecter, retirer_affectation, declarer_absence, generer_planning
+8. POST /api/generation sans code de démonstration → HTTP 401
+   {"ok":false,"motif":"acces","message":"Saisissez le code de démonstration pour modifier le planning."}
+9. tools/call planning → « Le planning est indisponible pour le moment : Variable d'environnement manquante :
+   NEXT_PUBLIC_SUPABASE_URL. » (résultat d'outil en erreur, le protocole tient). Attendu tant que Supabase n'est pas branché.
