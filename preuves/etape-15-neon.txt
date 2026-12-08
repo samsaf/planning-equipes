@@ -1,0 +1,129 @@
+ÉTAPE 15 — Base Neon, lecture par l'API, mise à jour en direct, production
+Relevé du 8 décembre 2026. Aucun secret dans ce fichier : jeton, code et chaîne de connexion ne sont jamais affichés.
+
+1. TESTS
+npm test          : Tests  369 passed | 11 skipped (380)
+npm run test:base : Tests  17 passed (17) — contrat du dépôt (11 tests) joué sur Postgres chez Neon, schéma jetable contrat_test ; rejoué trois fois de suite, vert.
+  Une exécution intermédiaire avait échoué sur un test : dépassement du délai par défaut de 5 s (deux tests demandent 4,4 à 4,6 s depuis ce poste,
+  une vingtaine d'allers-retours vers Francfort chacun). Le contrat joué sur la base distante a désormais 30 s par test ; aucune assertion n'a été modifiée.
+Le même contrat passe sur le dépôt en mémoire, celui qui sert aux tests des cas d'usage et du serveur MCP.
+
+2. API EN PRODUCTION
+== Production : https://planning-equipes-three.vercel.app — 2026-12-08 18:12
+1. Écriture sans code de démonstration
+{"ok":false,"motif":"acces","message":"Saisissez le code de démonstration pour modifier le planning."}
+  → HTTP 401 en 0.474086s
+2. Mauvais code
+{"ok":false,"motif":"acces","message":"Code non reconnu. Saisissez le code de démonstration."}
+  → HTTP 401 en 0.307556s
+3. Bon code (valeur non affichée) → cookie signé
+{"ecriture":true}
+  → HTTP 200 en 0.356157s
+4. Réinitialisation du jeu de démonstration
+{"ok":true,"message":"Démonstration réinitialisée : données calées sur le mardi 8 décembre.","affectations":216}
+  → HTTP 200 en 0.939765s
+5. Refus motivé : Paul GIRARD (après-midi aujourd'hui) vers demain matin en plus → un poste par jour / repos
+{"ok":false,"motif":"regle","violations":[{"regle":"REPOS_11H","message":"Repos insuffisant : Paul GIRARD termine le mardi 8 décembre à 21 h et reprendrait le mercredi 9 décembre à 7 h, soit 10 h de repos. Le minimum est de 11 h."}]}
+  → HTTP 422 en 0.371409s
+6. Lecture invalide
+{"ok":false,"motif":"invalide","message":"Les dates « du » et « au » sont attendues au format AAAA-MM-JJ."}
+  → HTTP 400 en 0.297782s
+7. Lecture « inchangé »
+{"ok":true,"inchange":true,"version":18}
+  → HTTP 200 en 0.314757s
+
+3. SERVEUR MCP EN PRODUCTION — les sept outils
+claude mcp list → planning: https://planning-equipes-three.vercel.app/api/mcp (HTTP) - ✔ Connected
+== MCP en production : https://planning-equipes-three.vercel.app/api/mcp — 2026-12-08 18:12
+
+--- planning {"service":"chirurgie","semaine":"2026-12-07"}
+HTTP 200 | duree 811 ms | isError=False
+Nous sommes le mardi 8 décembre 2026 (2026-12-08).
+Chirurgie 4e, semaine du 7 au 13 décembre 2026 : 2 postes en sous-effectif.
+
+lundi 7 décembre (2026-12-07)
+- matin : IDE 2/2, AS 1/1, ASH 1/1 — Nadia BENALI (IDE), Julien FAURE (IDE), Aïcha DIALLO (AS), Karim HADDAD (ASH)
+- après-midi : IDE 2/2, AS 1/1, ASH 1/1 — Hugo LAMBERT (IDE), Claire MOREAU (IDE), Yann LE GALL (AS), Sylvie MERCIER (ASH)
+- nuit : IDE 1/1, AS 1/1 — Inès ROUSSEL (IDE), Thomas LEROY (AS)
+
+mardi 8 décembre (2026-12-08)
+- matin : IDE 2/2, AS 1/1, ASH 1/1 — Marie DUPONT (IDE), Emma PETIT (IDE), Sophie MARTINEZ (AS), David NGUYEN (ASH)
+- après-midi : IDE 2/2, AS 1/1, ASH 1/1 — Paul GIRARD (IDE), Claire MOREAU (IDE), Camille RO
+
+--- postes_en_sous_effectif {"semaine":"2026-12-07"}
+HTTP 200 | duree 386 ms | isError=False
+4 postes en sous-effectif, semaine du 7 au 13 décembre 2026.
+- Chirurgie 4e, jeudi 10 décembre, après-midi : 1 IDE pour 2 requis.
+- Chirurgie 4e, vendredi 11 décembre, nuit : aucun IDE pour 1 requis.
+- Médecine, samedi 12 décembre, matin : aucun ASH pour 1 requis.
+- Ambulatoire, jeudi 10 décembre, après-midi : 1 IDE pour 2 requis.
+
+--- declarer_absence {"agent":"Marie Dupont","du":"2026-12-09","au":"2026-12-09","motif":"Maladie"}
+HTTP 200 | duree 371 ms | isError=False
+Absence : Marie DUPONT, le mercredi 9 décembre. 1 poste libéré : mercredi 9 décembre, matin. Alerte : Chirurgie 4e, mercredi 9 décembre, matin : 1 IDE pour 2 requis.
+
+--- agents_disponibles {"poste":{"service":"chirurgie","jour":"2026-12-09","creneau":"matin"},"fonction":"IDE"}
+HTTP 200 | duree 383 ms | isError=False
+Chirurgie 4e, mercredi 9 décembre, matin.
+Manque : Chirurgie 4e, mercredi 9 décembre, matin : 1 IDE pour 2 requis.
+
+Disponibles, le moins chargé d'abord :
+1. Emma PETIT (IDE) — 4 postes cette semaine
+
+Écartés :
+- Nadia BENALI (IDE) — Repos de 11 h entre deux postes : Repos insuffisant : Nadia BENALI termine le mercredi 9 décembre à 7 h et reprendrait le mercredi 9 décembre à 7 h, soit 0 h de repos. Le minimum est de 11 h.
+- Marie DUPONT (IDE) — Agent absent : Marie DUPONT est en absence le mercredi 9 décembre. Un agent absent ne peut pas être affecté.
+- Julien FAURE (IDE) — Un poste par jour : Julien FAURE est déjà en poste le mercredi 9 décembre (nuit). Un agent n'a qu'un poste par jour.
+- 
+
+--- affecter {"agent":"Emma Petit","poste":{"service":"chirurgie","jour":"2026-12-09","creneau":"matin"}}
+HTTP 200 | duree 313 ms | isError=False
+Affectation : Emma PETIT, Chirurgie 4e, mercredi 9 décembre, matin.
+
+--- affecter {"agent":"Claire Moreau","poste":{"service":"chirurgie","jour":"2026-12-09","creneau":"matin"}}
+HTTP 200 | duree 686 ms | isError=False
+Refusé. Règle « Repos de 11 h entre deux postes » : Repos insuffisant : Claire MOREAU termine le mardi 8 décembre à 21 h et reprendrait le mercredi 9 décembre à 7 h, soit 10 h de repos. Le minimum est de 11 h.
+
+--- retirer_affectation {"agent":"Emma Petit","jour":"2026-12-09"}
+HTTP 200 | duree 368 ms | isError=False
+Retrait : Emma PETIT, Chirurgie 4e, mercredi 9 décembre, matin. Alerte : Chirurgie 4e, mercredi 9 décembre, matin : 1 IDE pour 2 requis.
+
+--- affecter {"agent":"Emma Petit","poste":{"service":"chirurgie","jour":"2026-12-09","creneau":"matin"}}
+HTTP 200 | duree 315 ms | isError=False
+Affectation : Emma PETIT, Chirurgie 4e, mercredi 9 décembre, matin.
+
+--- generer_planning {"service":"chirurgie","semaine":"2026-12-14"}
+HTTP 200 | duree 438 ms | isError=False
+Génération : Chirurgie 4e, semaine du 14 au 20 décembre 2026. 48 affectations créées, 2 places non couvertes.
+- Chirurgie 4e, vendredi 18 décembre, matin — 1 ASH manquant. Sur 3 ASH : 1 en repos insuffisant, 1 au maximum de jours d'affilée, 1 en absence (Sylvie MERCIER).
+- Chirurgie 4e, samedi 19 décembre, après-midi — 1 ASH manquant. Sur 3 ASH : 1 déjà en poste ce jour-là, 1 au maximum de jours d'affilée, 1 en absence (Sylvie MERCIER).
+
+4. DÉLAI D'AFFICHAGE — écran de production ouvert dans Chrome, aucune action dans le navigateur
+Délai entre une écriture MCP et son apparition sur l'écran de production (onglet actif)
+outil                      | durée de l'appel | écran après l'envoi | écran après la réponse
+retirer_affectation        |   400 ms         | exclue : l'observation de l'écran a commencé après cette écriture
+affecter                   |   391 ms         |   696 ms            |   305 ms
+retirer_affectation        |   316 ms         |   772 ms            |   456 ms
+affecter                   |   308 ms         |   982 ms            |   674 ms
+retirer_affectation        |   363 ms         |  1244 ms            |   881 ms
+affecter                   |   312 ms         |   607 ms            |   295 ms
+affecter (refus motivé)    |   340 ms         |   969 ms            |   629 ms
+mesures retenues : 6 | après l'envoi : max 1244 ms, moyenne 878 ms | après la réponse : max 881 ms, moyenne 540 ms
+mesure isolée précédente (declarer_absence) : 1001 ms après l'envoi, 630 ms après la réponse
+objectif : moins de 2 000 ms — tenu sur les 7 mesures
+
+Méthode : un observateur de mutations posé sur la page date chaque changement du DOM ; l'appel MCP est daté à l'envoi et à la réponse, sur la même machine.
+Poste de mesure à environ 210 ms aller-retour du serveur (Francfort). Un onglet masqué cesse d'interroger le serveur et rattrape dès qu'il redevient visible.
+
+5. LES QUATRE TEMPS FORTS, sur la base Neon
+1. Génération en un clic (interface) : semaine du 14 décembre, Chirurgie 4e → 48 affectations créées, 2 places non couvertes, chacune expliquée ; « Pourquoi cet agent » répond pour un agent placé.
+   Même résultat par l'outil MCP generer_planning en production (438 ms).
+2. Glisser-déposer (interface) : Paul GIRARD de demain après-midi vers demain matin → « Refusé — Repos de 11 h entre deux postes », 10 h de repos, Paul n'a pas bougé.
+   Marie DUPONT de demain matin vers l'après-midi → « Enregistré, avec une alerte », matin à 1 IDE pour 2 requis ; remise en place, l'alerte disparaît.
+   Même refus par l'API de production : HTTP 422, règle REPOS_11H (point 2 ci-dessus).
+3. Carte de couverture (production) : 4 postes en sous-effectif ; après l'absence déclarée par MCP, la case Chirurgie 4e / mercredi matin passe de « Complet » à « −1 IDE » sans rechargement.
+4. Pilotage par MCP (production) : absence de Marie DUPONT → une seule IDE disponible, Emma PETIT → affectée ; Claire MOREAU refusée, règle citée. Chaque écriture visible à l'écran, bandeau « Claude (MCP) ».
+
+Les gestes d'interface des temps forts 1 et 2 ont été faits sur le serveur de développement, branché sur la même base Neon que la production :
+le code de démonstration n'a pas été saisi dans le navigateur sur le site de production. Les mêmes écritures sont prouvées en production par l'API et par le serveur MCP.
+Non vérifié ici : la conversation complète dans Claude Code (phrases du script). Le serveur est branché et connecté, ses sept outils répondent ; la CLI n'étant pas connectée à un compte dans ce terminal, la phrase n'a pas pu être dite à Claude depuis cette session.

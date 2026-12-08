@@ -33,4 +33,4 @@ afterAll(async () => {
   await base.end();
 }, 30_000);
 
-contratDuDepot("Postgres", async () => new DepotPostgres(base as Pool), Boolean(url));
+contratDuDepot("Postgres", async () => new DepotPostgres(base as Pool), { actif: Boolean(url), delaiMs: 30_000 });

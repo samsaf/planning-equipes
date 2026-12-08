@@ -14,11 +14,11 @@ Toutes les données sont fictives.
 
 | # | À faire | Ce qu'on doit voir |
 | --- | --- | --- |
-| 1 | Ouvrir l'application dans le navigateur projeté, plein écran, zoom 100 %. | Le planning de **Chirurgie 4e**, semaine en cours. En haut à droite : « Lecture seule ». |
+| 1 | Ouvrir l'application dans le navigateur projeté, plein écran, zoom 100 %, **une minute avant de commencer**. | Le planning de **Chirurgie 4e**, semaine en cours. En haut à droite : « Lecture seule ». Le tout premier affichage peut prendre une à deux secondes : la base se met en veille après cinq minutes sans visite, puis reste éveillée tant qu'un écran est ouvert. |
 | 2 | **Saisir le code** (en haut à droite), entrer le code de démonstration. | « Modification activée ». |
 | 3 | En bas de page : **Réinitialiser la démonstration**, confirmer. | Bandeau « Démonstration ». La semaine en cours est presque pleine, 2 postes en sous-effectif en chirurgie. |
 | 4 | Ouvrir Claude Code dans un terminal à côté du navigateur. Vérifier le serveur avec `/mcp`. | Le serveur **planning** est connecté et propose 7 outils. |
-| 5 | Revenir sur le planning de Chirurgie 4e, semaine en cours. Ne plus toucher au navigateur pendant le temps fort 4. | — |
+| 5 | Revenir sur le planning de Chirurgie 4e, semaine en cours. Pendant le temps fort 4, ne plus toucher au navigateur, mais le garder **visible** à côté du terminal. | — |
 
 Brancher le serveur MCP (une seule fois, le jeton reste sur votre poste) :
 
@@ -44,7 +44,7 @@ claude mcp add --transport http planning https://planning-equipes-three.vercel.a
 | Je fais | Je dis | L'écran montre |
 | --- | --- | --- |
 | Clic sur **Semaine suivante**. | « La semaine prochaine est vide. Personne n'aime remplir ça à la main. » | Une grille vide, toutes les cases en sous-effectif. |
-| Clic sur **Générer la semaine**. | « Un clic. Pas d'IA ici : un algorithme déterministe, qui applique les règles et répartit la charge équitablement. » | La grille se remplit. Panneau **Rapport de génération** : « 48 affectations créées, 2 places non couvertes ». Les agents placés portent un filet bleu « Généré ». |
+| Clic sur **Générer la semaine**. | « Un clic. Pas d'IA ici : un algorithme déterministe, qui applique les règles et répartit la charge équitablement. » | La grille se remplit d'un coup, les cases remplies cerclées de bleu pendant deux secondes. Panneau **Rapport de génération** : « 48 affectations créées, 2 places non couvertes ». Les agents placés par le générateur portent un filet bleu (légende : « Affectation proposée par le générateur »). |
 | Montrer du doigt les deux lignes du rapport. | « Et il ne cache pas ce qu'il n'a pas su faire. Il reste deux places vides, et il dit pourquoi. » | « vendredi, matin — 1 ASH manquant. Sur 3 ASH : 1 en repos insuffisant, 1 au maximum de jours d'affilée, 1 en absence (Sylvie MERCIER). » |
 | Clic sur un agent placé dans la grille. | « Chaque choix est expliqué, lui aussi. » | Bandeau **Pourquoi cet agent** : la raison du choix (le moins chargé de la semaine parmi les agents autorisés). |
 
@@ -77,7 +77,7 @@ Clic sur **Semaine en cours** pour revenir à aujourd'hui.
 
 ## 3:10 — Temps fort 4 : piloter depuis Claude (90 s)
 
-Placer le navigateur et le terminal côte à côte. **Ne plus toucher au navigateur.**
+Placer le navigateur et le terminal côte à côte. **Ne plus toucher au navigateur**, et ne pas le recouvrir : un onglet masqué cesse de se mettre à jour, puis rattrape tout dès qu'il redevient visible.
 
 **Dire :**
 « Dernière chose. Il est 7 h, le téléphone sonne : une infirmière est malade. Je ne vais pas ouvrir l'application. Je vais le dire à Claude. »
@@ -94,7 +94,7 @@ Placer le navigateur et le terminal côte à côte. **Ne plus toucher au navigat
 | `affecter` — Emma PETIT. | **Emma PETIT** apparaît dans la case, qui redevient normale. Journal : **Claude (MCP)** — « Affectation : Emma PETIT, Chirurgie 4e, mercredi 9 décembre, matin. » |
 
 **Dire, pendant que l'écran se met à jour :**
-« Je n'ai pas touché au navigateur. Claude a appelé quatre outils sur le serveur MCP de l'application ; chaque écriture arrive à l'écran en moins de deux secondes. »
+« Je n'ai pas touché au navigateur. Claude a appelé quatre outils sur le serveur MCP de l'application ; chaque écriture arrive à l'écran en une seconde environ. »
 
 **Le refus motivé — taper ensuite :**
 
@@ -126,9 +126,10 @@ Placer le navigateur et le terminal côte à côte. **Ne plus toucher au navigat
 
 | Symptôme | Geste |
 | --- | --- |
-| Le planning n'est pas dans l'état de départ (répétition précédente). | **Réinitialiser la démonstration** en bas de page, puis reprendre. Dix secondes. |
+| Le planning n'est pas dans l'état de départ (répétition précédente). | **Réinitialiser la démonstration** en bas de page, puis reprendre. Une seconde. |
 | « Lecture seule » : un glisser-déposer ouvre la fenêtre du code. | Saisir le code de démonstration ; l'accès tient 12 heures. |
-| Indicateur « Connexion interrompue ». | Attendre : l'écran se resynchronise seul à la reconnexion. Sinon, recharger la page. |
+| Indicateur « Connexion interrompue ». | Attendre : l'écran continue d'interroger le serveur et se remet à jour seul. Sinon, recharger la page. |
+| Rien ne bouge à l'écran alors que Claude a répondu. | Le navigateur est masqué ou recouvert : le remettre au premier plan, il se met à jour aussitôt. |
 | Claude ne trouve pas le serveur. | `/mcp` dans Claude Code ; s'il manque, relancer la commande `claude mcp add` ci-dessus. |
 | Claude demande la date. | « Appelle l'outil planning, il te donne la date du jour. » |
 | Le réseau de la salle tombe. | Passer en partage de connexion : l'application et sa base sont en ligne, rien ne tourne en local. À défaut, montrer les captures du dossier `preuves/`. |
@@ -137,5 +138,6 @@ Placer le navigateur et le terminal côte à côte. **Ne plus toucher au navigat
 
 - **« Et si deux personnes modifient en même temps ? »** Une contrainte d'unicité en base (un poste par agent et par jour) tranche ; l'application relit les règles et renvoie le refus motivé.
 - **« Le générateur utilise-t-il une IA ? »** Non. Même entrée, même sortie : c'est testé.
-- **« Qui peut écrire ? »** L'interface avec le code de démonstration, Claude avec un jeton. La lecture est libre. La clé d'administration de la base ne quitte jamais le serveur.
+- **« Qui peut écrire ? »** L'interface avec le code de démonstration, Claude avec un jeton. La lecture est libre. La chaîne de connexion à la base ne quitte jamais le serveur : le navigateur ne parle qu'à l'API.
+- **« Comment l'écran se met-il à jour sans rechargement ? »** Chaque écriture fait avancer un numéro de version en base, dans la même transaction. L'écran demande ce numéro au serveur toutes les 700 millisecondes ; s'il a bougé, il reçoit le nouvel état et met en évidence les cases changées. Mesuré en production : 0,6 à 1,2 seconde entre l'appel de l'outil et l'affichage.
 - **« Où sont les règles ? »** `src/domaine/regles.ts`. Un test d'architecture échoue si une règle est réécrite ailleurs.

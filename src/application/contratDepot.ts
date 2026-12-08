@@ -32,8 +32,19 @@ const sansId = (a: Affectation) => `${a.jour} ${a.serviceId} ${a.creneau} ${a.ag
 const tri = <T>(liste: readonly T[], cle: (element: T) => string) =>
   [...liste].sort((a, b) => cle(a).localeCompare(cle(b)));
 
-export function contratDuDepot(nom: string, ouvrir: () => Promise<Depot>, actif = true): void {
-  (actif ? describe : describe.skip)(`contrat du dépôt — ${nom}`, () => {
+export interface OptionsDuContrat {
+  /** Faux : les tests sont déclarés mais sautés (pas de base à disposition). */
+  actif?: boolean;
+  /** Délai accordé à chaque test. Une base distante demande une vingtaine d'allers-retours par test. */
+  delaiMs?: number;
+}
+
+export function contratDuDepot(
+  nom: string,
+  ouvrir: () => Promise<Depot>,
+  { actif = true, delaiMs = 5_000 }: OptionsDuContrat = {},
+): void {
+  (actif ? describe : describe.skip)(`contrat du dépôt — ${nom}`, { timeout: delaiMs }, () => {
     let depot: Depot;
 
     beforeEach(async () => {
