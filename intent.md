@@ -37,7 +37,7 @@ Dans une clinique, le cadre de santé construit le planning des IDE, AS et ASH d
 | Accès | **Lecture libre**, **écriture protégée** par un code de démonstration (variable d'environnement). |
 | Marque | Le logo Almaviva Santé est affiché et le dossier du design system est versionné **tel quel** dans le dépôt public. Décision du commanditaire ; la charte rappelle que toute communication est validée par la direction et le service communication. |
 | Générateur | Critère de choix : **équité de charge** (le moins de postes sur la semaine ; pour une nuit, le moins de nuits ; à égalité, ordre alphabétique). |
-| Hébergement | GitHub `samsaf/planning-equipes` (public), Vercel équipe Gen AI, nouveau projet Supabase « planning-equipes » région Paris. |
+| Hébergement | GitHub `samsaf/planning-equipes` (public), Vercel équipe Gen AI, base Postgres Neon « planning-equipes-db » (Francfort), créée par la Marketplace Vercel. Prévu d'abord sur Supabase ; passé sur Neon faute de pouvoir y créer un projet. |
 
 ## Hors périmètre
 
@@ -51,11 +51,11 @@ Dans une clinique, le cadre de santé construit le planning des IDE, AS et ASH d
 ## Contraintes
 
 - Next.js (App Router, TypeScript) sur Vercel ; dépôt GitHub public.
-- Supabase (Postgres) et Supabase Realtime ; schéma et données créés via le MCP Supabase.
+- Postgres chez Neon (à l'origine : Supabase et son temps réel) ; mise à jour en direct par surveillance d'un numéro de version.
 - Serveur MCP dans l'app (`mcp-handler`, route `/api/mcp`), protégé par un jeton.
 - Vitest pour les règles et le générateur.
 - Générateur **déterministe**, sans appel à un LLM.
-- Aucun secret dans le code ni dans les commits ; jamais la clé `service_role` côté client.
+- Aucun secret dans le code ni dans les commits ; la chaîne de connexion à la base ne quitte jamais le serveur.
 
 ## C'est terminé quand
 

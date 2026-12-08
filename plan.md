@@ -4,6 +4,8 @@ Référence : `intent.md`, `spec.md` (validés le 8 décembre 2026).
 
 Chaque étape est courte, se termine par **un commit** et par **une preuve** que je vous montre avant de passer à la suivante. Si une preuve échoue, je m'arrête et je le dis.
 
+> **Mise à jour du 8 décembre 2026.** Les étapes 6 et 9 ont été réalisées autrement que prévu : la création du projet Supabase étant bloquée (limite de projets du compte), la base est sur **Neon** (Postgres), et le temps réel Supabase est remplacé par la surveillance d'un numéro de version (spec, sections 2 et 9). Les lignes ci-dessous gardent le texte validé à l'origine.
+
 ## Ce dont j'ai besoin de vous
 
 | Quand | Quoi |

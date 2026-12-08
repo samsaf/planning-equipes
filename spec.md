@@ -24,7 +24,7 @@ Un poste appartient au **jour où il commence** : la nuit du lundi 7 va du lundi
 
 ---
 
-## 2. Modèle de données (Supabase / Postgres)
+## 2. Modèle de données (Postgres, hébergé chez Neon)
 
 ```
 services ──< agents ──< affectations
@@ -47,13 +47,13 @@ Types énumérés Postgres : `creneau`, `fonction`, `origine`.
 
 **La contrainte unique (`agent_id`, `jour`)** n'est pas une seconde implémentation de la règle « un poste par jour » : c'est un filet contre deux écritures simultanées. Le refus motivé vient toujours du module de règles.
 
-**Sécurité des lignes (RLS)**, activée sur toutes les tables :
-- rôle `anon` : `SELECT` uniquement ;
-- aucune politique d'écriture pour `anon` : toute écriture passe par le serveur Next.js avec la clé `service_role`.
+**Accès à la base** : seul le serveur Next.js s'y connecte, avec la chaîne de connexion `DATABASE_URL`. Le navigateur n'a ni clé ni accès direct : il lit par `GET /api/etat` et écrit par les routes protégées.
 
-**Realtime** : publication `supabase_realtime` sur `affectations`, `absences`, `rapports_generation`, `evenements`.
+**Numéro de version** : la table `version_planning` tient en une ligne (`numero` bigint). Un déclencheur l'incrémente à chaque écriture sur `affectations`, `absences`, `rapports_generation` et `evenements`, **dans la même transaction** : le nouveau numéro n'est visible qu'une fois les données validées. C'est ce numéro que les écrans ouverts surveillent (section 9).
 
-Les migrations SQL sont appliquées via le MCP Supabase **et** versionnées dans `supabase/migrations/`.
+Le schéma est versionné dans `base/schema.sql` ; il est rejouable (`npm run base:schema`).
+
+> **Changement par rapport à la version validée** : la spec prévoyait Supabase (RLS, clé `anon`, Realtime). La création du projet Supabase étant bloquée par la limite de projets du compte, la base est passée sur Neon à la demande du commanditaire. Le modèle de données, les règles, l'API d'écriture et le serveur MCP sont inchangés ; seuls changent la lecture (par l'API) et la mise à jour en direct (section 9).
 
 ---
 
@@ -273,7 +273,7 @@ genererPlanning(etat, serviceId, lundi) → { affectations: AffectationProposee[
 
 ## 6. Cas d'usage et API
 
-`src/application/` contient un cas d'usage par action : il charge l'état nécessaire depuis Supabase, appelle le domaine, écrit, journalise un événement. L'API HTTP et le serveur MCP appellent **les mêmes fonctions**.
+`src/application/` contient un cas d'usage par action : il charge l'état nécessaire depuis le dépôt, appelle le domaine, écrit, journalise un événement. L'API HTTP et le serveur MCP appellent **les mêmes fonctions**.
 
 | Cas d'usage | Effet |
 | --- | --- |
@@ -300,7 +300,7 @@ genererPlanning(etat, serviceId, lundi) → { affectations: AffectationProposee[
 
 Réponses : `200 { ok: true, …, alertes: [] }` ; refus métier `422 { ok: false, violations: [{ regle, message }] }` ; accès manquant `401`.
 
-La lecture se fait depuis le navigateur avec la clé `anon` (RLS en lecture seule), ce qui sert aussi l'abonnement Realtime.
+La lecture passe par `GET /api/etat?du=AAAA-MM-JJ&au=AAAA-MM-JJ[&version=N]`, libre d'accès : état de la fenêtre, 40 derniers événements du journal, rapports de génération, numéro de version. Avec `version=N`, la réponse est `{ ok: true, inchange: true, version }` tant qu'aucune écriture n'a eu lieu depuis ; fenêtre invalide ou de plus de 63 jours : `400`.
 
 ---
 
@@ -391,12 +391,14 @@ Carte de chaleur : une ligne par service et créneau (9 lignes), une colonne par
 
 ---
 
-## 9. Temps réel
+## 9. Mise à jour en direct
 
-- Le navigateur s'abonne aux changements Postgres des tables `affectations`, `absences`, `rapports_generation`, `evenements` (clé `anon`).
-- À chaque changement, l'état local est mis à jour et la case concernée est mise en évidence pendant 2 secondes (cadre bleu, sans animation si l'utilisateur a demandé à réduire les mouvements).
-- Objectif : une écriture faite via MCP visible à l'écran en **moins de 2 secondes**. Mesure : horodatage de la réponse de l'outil MCP comparé à celui de la réception de l'événement dans le navigateur, sur l'URL de production.
-- Si la connexion Realtime tombe, un indicateur « Connexion interrompue » apparaît et l'écran se resynchronise à la reconnexion.
+- Un écran ouvert interroge `GET /api/etat` toutes les **700 ms** avec le numéro de version qu'il affiche. Tant que rien n'a été écrit, le serveur ne lit que ce numéro et répond « inchangé ».
+- Dès que le numéro a bougé, la même réponse apporte le nouvel état : l'écran le remplace, compare l'ancienne et la nouvelle lecture, et met en évidence pendant 2 secondes les cases dont l'équipe a changé (cadre bleu, sans animation si l'utilisateur a demandé à réduire les mouvements). Le dernier événement du journal est annoncé dans le bandeau.
+- Une génération ou une réinitialisation est écrite en une transaction : l'écran passe de l'ancien planning au nouveau en une fois.
+- Objectif : une écriture faite via MCP visible à l'écran en **moins de 2 secondes**. Mesure : horodatage de la réponse de l'outil MCP comparé à celui du changement à l'écran, sur l'URL de production.
+- Après trois lectures ratées de suite, un indicateur « Connexion interrompue » apparaît ; l'écran continue d'essayer et se remet à jour dès que le serveur répond.
+- Onglet masqué : l'écran cesse d'interroger, et reprend dès qu'il revient au premier plan.
 
 ---
 
@@ -404,9 +406,8 @@ Carte de chaleur : une ligne par service et créneau (9 lignes), une colonne par
 
 | Variable | Où | Exposée au navigateur |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | Vercel, `.env.local` | Oui (publique par nature) |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Vercel, `.env.local` | Oui (lecture seule grâce à RLS) |
-| `SUPABASE_SERVICE_ROLE_KEY` | Vercel, `.env.local` | **Jamais** : importée uniquement dans un module marqué `server-only` |
+| `DATABASE_URL` | Vercel (posée par l'intégration Neon), `.env.local` | **Jamais** : lue uniquement par `src/infra/base/serveur.ts`, marqué `server-only` ; un test d'architecture le vérifie |
+| `DATABASE_URL_UNPOOLED` | Vercel, `.env.local` | **Jamais** : sert seulement aux scripts `base:schema` et `test:base` |
 | `MCP_TOKEN` | Vercel, `.env.local`, config Claude Code locale | Non |
 | `DEMO_CODE` | Vercel, `.env.local` | Non |
 | `COOKIE_SECRET` | Vercel, `.env.local` | Non |
@@ -431,7 +432,7 @@ Carte de chaleur : une ligne par service et créneau (9 lignes), une colonne par
   - déplacer Paul GIRARD de demain après-midi à demain matin est refusé pour `REPOS_11H` ; déplacer Marie DUPONT de demain matin à demain après-midi déclenche l'alerte `EFFECTIF_MINIMUM` ;
   - la génération de la semaine suivante en Chirurgie 4e laisse 2 places d'ASH non couvertes, chacune expliquée.
 - Ces garanties sont testées pour les sept jours de la semaine, y compris à cheval sur un mois et sur une année.
-- Premier chargement : le SQL produit par cette fonction est appliqué via le MCP Supabase.
+- Premier chargement : « Réinitialiser la démonstration » (ou `POST /api/reinitialisation`) écrit ce jeu dans la base.
 
 ---
 
@@ -441,11 +442,11 @@ Carte de chaleur : une ligne par service et créneau (9 lignes), une colonne par
 design-system/          charte Almaviva (dossier Design/ renommé)
 src/domaine/            pur : types, calendrier, regles, couverture, generateur, messages
 src/application/        cas d'usage (chargent, appellent le domaine, écrivent)
-src/infra/              clients Supabase (serveur / navigateur), accès par code
+src/infra/              base Postgres (dépôt, connexion du serveur), accès par code
 src/app/                écrans, routes API, /api/mcp
 src/mcp/                serveur MCP : les sept outils, la garde par jeton
 src/composants/         composants de la charte portés + composants du planning
-supabase/migrations/    schéma versionné
+base/schema.sql         schéma versionné, rejouable
 src/demo/               jeu de données de démonstration (fonction pure, testée)
 ```
 
