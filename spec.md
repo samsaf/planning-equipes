@@ -421,13 +421,16 @@ Carte de chaleur : une ligne par service et créneau (9 lignes), une colonne par
 ## 11. Données de démonstration
 
 - 3 services, 41 agents aux noms inventés (aucun homonyme d'une personne réelle recherché ; noms courants combinés au hasard).
-- Deux semaines : la **semaine en cours** (remplie à environ 85 %, avec 3 ou 4 sous-effectifs et 1 absence) et la **semaine suivante** (remplie à environ 30 %, avec 1 absence longue), pour que la génération ait une semaine à construire.
+- Deux semaines : la **semaine en cours** (presque complète : 4 postes en sous-effectif répartis sur les 3 services, dont 2 critiques, et 1 absence en Médecine) et la **semaine suivante** (remplie à environ 30 % : seuls le lundi et le mardi sont posés, et une ASH de Chirurgie 4e est en congés toute la semaine), pour que la génération ait une semaine à construire.
+- Le planning de départ est produit par le générateur lui-même : aucune affectation de départ n'enfreint une règle.
 - Le jeu de données est produit par une fonction déterministe **calée sur la date du jour** : « Réinitialiser la démo » le recrée pour la semaine en cours, quel que soit le jour de la formation.
 - Scénario garanti par construction, vérifié par un test :
   - Marie DUPONT, IDE en Chirurgie 4e, est en poste **demain matin** ;
-  - au moins un IDE de chirurgie est éligible pour la remplacer ;
-  - au moins un autre IDE est écarté par une règle nommable (il termine l'après-midi d'aujourd'hui : 10 h de repos) — matière du refus motivé de la démo ;
-  - un déplacement précis, cité dans le script de démo, est refusé pour `REPOS_11H`, un autre déclenche l'alerte `EFFECTIF_MINIMUM`.
+  - une seule IDE de chirurgie est éligible pour la remplacer (Emma PETIT), pour que le script de démo annonce un nom sûr ;
+  - Claire MOREAU est écartée par une règle nommable (elle termine l'après-midi d'aujourd'hui : 10 h de repos) — matière du refus motivé de la démo ;
+  - déplacer Paul GIRARD de demain après-midi à demain matin est refusé pour `REPOS_11H` ; déplacer Marie DUPONT de demain matin à demain après-midi déclenche l'alerte `EFFECTIF_MINIMUM` ;
+  - la génération de la semaine suivante en Chirurgie 4e laisse 2 places d'ASH non couvertes, chacune expliquée.
+- Ces garanties sont testées pour les sept jours de la semaine, y compris à cheval sur un mois et sur une année.
 - Premier chargement : le SQL produit par cette fonction est appliqué via le MCP Supabase.
 
 ---
@@ -442,7 +445,7 @@ src/infra/              clients Supabase (serveur / navigateur), accès par code
 src/app/                écrans, routes API, /api/mcp
 src/composants/         composants de la charte portés + composants du planning
 supabase/migrations/    schéma versionné
-scripts/                données de démo
+src/demo/               jeu de données de démonstration (fonction pure, testée)
 ```
 
 - `src/domaine/` n'importe rien d'autre que lui-même.

@@ -67,6 +67,22 @@ export function titreRegle(regle: CodeRegle): string {
   return CATALOGUE.find((ligne) => ligne.regle === regle)?.titre ?? regle;
 }
 
+const MOTIFS_ECART: Record<CodeRegle, string> = {
+  UN_POSTE_PAR_JOUR: "déjà en poste ce jour-là",
+  REPOS_11H: "en repos insuffisant",
+  NUITS_CONSECUTIVES: "au maximum de nuits consécutives",
+  JOURS_CONSECUTIFS: "au maximum de jours d'affilée",
+  AGENT_ABSENT: "en absence",
+  AUTRE_SERVICE: "d'un autre service",
+  POSTE_FERME: "sur un poste fermé",
+  EFFECTIF_MINIMUM: "sous l'effectif minimum",
+};
+
+/** Pourquoi un agent est écarté, en quelques mots : « en repos insuffisant ». */
+export function motifEcart(regle: CodeRegle): string {
+  return MOTIFS_ECART[regle];
+}
+
 /* ------------------------------------------------------------------ */
 /* Libellés                                                            */
 /* ------------------------------------------------------------------ */
