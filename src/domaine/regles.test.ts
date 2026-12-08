@@ -23,6 +23,7 @@ import {
   REPOS_MINIMUM_HEURES,
   agentsDisponibles,
   alertesApresRetrait,
+  alertesDuPoste,
   calculerCouverture,
   chargeSemaine,
   couvertureDuPoste,
@@ -426,6 +427,15 @@ describe("EFFECTIF_MINIMUM (alerte, jamais un refus)", () => {
         message: "Chirurgie 4e, mardi 8 décembre, matin : aucun AS pour 1 requis.",
       },
     ]);
+  });
+
+  it("liste les sous-effectifs d'un poste, une alerte par fonction, et rien pour un poste complet ou fermé", () => {
+    expect(alertesDuPoste(etat(mardiMatinComplet), chirurgie(MAR, "matin"))).toEqual([]);
+    expect(alertesDuPoste(etat(), chirurgie(MAR, "nuit")).map((a) => a.message)).toEqual([
+      "Chirurgie 4e, mardi 8 décembre, nuit : aucun IDE pour 1 requis.",
+      "Chirurgie 4e, mardi 8 décembre, nuit : aucun AS pour 1 requis.",
+    ]);
+    expect(alertesDuPoste(etat(), { serviceId: "ambulatoire", jour: SAM, creneau: "matin" })).toEqual([]);
   });
 
   it("calcule la couverture d'un poste après le déplacement", () => {

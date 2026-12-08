@@ -255,6 +255,11 @@ function alerteEffectif(etat: Etat, poste: Poste, fonction: Fonction): Violation
   ];
 }
 
+/** Les sous-effectifs actuels d'un poste : une alerte par fonction sous son minimum. */
+export function alertesDuPoste(etat: Etat, poste: Poste): Violation[] {
+  return FONCTIONS.flatMap((fonction) => alerteEffectif(etat, poste, fonction));
+}
+
 /** Sous-effectifs que créerait le retrait de cette affectation. */
 export function alertesApresRetrait(etat: Etat, affectationId: string): Violation[] {
   const affectation = etat.affectations.find((a) => a.id === affectationId);
