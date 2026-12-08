@@ -37,7 +37,7 @@ rapports_generation, evenements (journal d'activité)
 | --- | --- | --- |
 | `services` | `id` text (`chirurgie`, `medecine`, `ambulatoire`), `nom` text, `ordre` int, `jours_ouverts` int[] (1 = lundi … 7 = dimanche) | PK `id` |
 | `effectifs_minimum` | `service_id`, `creneau`, `fonction`, `minimum` int ≥ 1 | PK (`service_id`, `creneau`, `fonction`). Pas de ligne = créneau fermé ou fonction non requise. |
-| `agents` | `id` uuid, `prenom`, `nom`, `fonction`, `service_id` | PK `id` |
+| `agents` | `id` text lisible (`marie-dupont`), `prenom`, `nom`, `fonction`, `service_id` | PK `id` |
 | `affectations` | `id` uuid, `agent_id`, `service_id`, `jour` date, `creneau`, `origine` (`interface`, `generateur`, `mcp`), `explication` text nul, `cree_le` | PK `id` ; unique (`agent_id`, `jour`) |
 | `absences` | `id` uuid, `agent_id`, `du` date, `au` date, `motif` text nul, `cree_le` | `du` ≤ `au` |
 | `rapports_generation` | `id` uuid, `service_id`, `semaine` date, `affectations_creees` int, `non_couverts` jsonb, `cree_le` | — |
@@ -360,8 +360,8 @@ Chaque résultat contient une phrase en français et les données structurées. 
 └────────────┴────────┴────────┴─────┴─────────────────┘
 ```
 
-- **Grille** : 3 lignes (créneaux) × 7 colonnes (jours). Chaque case liste ses agents, regroupés par fonction, avec le compteur « IDE 1/2 ». Une case en sous-effectif porte un filet orange et l'étiquette « Sous-effectif » ; une fonction requise sans aucun agent passe en `erreur`.
-- **Colonne Équipe** : les agents du service, leur fonction, leur nombre de postes et de nuits sur la semaine, la mention « Absent.e du … au … ». On peut y déclarer une absence.
+- **Grille** : 3 lignes (créneaux) × 7 colonnes (jours). Chaque case liste ses agents, regroupés par fonction, avec le compteur « IDE 1/2 ». Une case en sous-effectif porte un cadre orange et un bandeau « Sous-effectif » ; une fonction requise sans aucun agent passe en `erreur`.
+- **Colonne Équipe** : les agents du service, leur fonction, leur nombre de postes et de nuits sur la semaine, la mention « Absence du … au … ». On peut y déclarer une absence.
 - **Glisser-déposer** (bibliothèque `dnd-kit`, utilisable au clavier) :
   - de la colonne Équipe vers une case : affecter ;
   - d'une case à une autre : déplacer ;
@@ -369,7 +369,7 @@ Chaque résultat contient une phrase en français et les données structurées. 
 - **Pendant le glisser**, les cases interdites pour cet agent sont grisées, calculées dans le navigateur par le module de règles.
 - **Au dépôt sur une case interdite** : l'agent revient à sa place et un bandeau affiche la règle et son message (zone `aria-live`). Rien n'est envoyé au serveur.
 - **Au dépôt accepté** : affichage immédiat, puis confirmation du serveur ; si le serveur refuse (état changé entre-temps), retour à la place d'origine avec le message. Une alerte de sous-effectif s'affiche dans le même bandeau, en ton d'alerte et non de refus.
-- **Bouton principal « Générer la semaine »** : lance le générateur, puis ouvre le **rapport** : nombre d'affectations créées, liste des places non couvertes avec leur explication. Les affectations générées portent l'étiquette « Généré » ; un clic sur l'agent affiche pourquoi il a été choisi.
+- **Bouton principal « Générer la semaine »** : lance le générateur, puis ouvre le **rapport** : nombre d'affectations créées, liste des places non couvertes avec leur explication. Les affectations générées portent un filet bleu à gauche, expliqué dans la légende (« Généré ») ; un clic sur l'agent affiche pourquoi il a été choisi.
 - **Journal** : les derniers événements, avec leur origine : « Interface », « Générateur », « Claude (MCP) ». C'est là qu'on voit arriver les actions de Claude.
 - **Lecture seule** : sans code, le glisser est désactivé et « Générer la semaine » ouvre la saisie du code (composant `Champ`). Le lien discret « Réinitialiser la démo » demande une confirmation.
 
