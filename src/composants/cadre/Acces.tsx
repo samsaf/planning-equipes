@@ -75,7 +75,7 @@ export function FournisseurAcces({ children }: { children: ReactNode }) {
         setEcriture(true);
         dialogue.current?.close();
       } else {
-        setErreur(corps.message ?? "Ce code n'est pas le code de démonstration.");
+        setErreur(corps.message ?? "Code non reconnu. Saisissez le code de démonstration.");
       }
     } catch {
       setErreur("Le serveur ne répond pas. Réessayez.");

@@ -100,8 +100,8 @@
   background: var(--surface);
   color: var(--texte-secondaire);
   /* Le cadre de mise en évidence est toujours là, transparent : rien ne bouge quand il s'allume. */
-  outline: 3px solid transparent;
-  outline-offset: -3px;
+  outline: var(--trait-cadre) solid transparent;
+  outline-offset: calc(-1 * var(--trait-cadre));
   transition: outline-color 0.3s ease-out;
 }
 .contenu {
@@ -117,10 +117,6 @@
 a.contenu:hover {
   text-decoration: underline;
 }
-a.contenu:focus-visible {
-  outline: var(--trait-cadre) solid var(--focus);
-  outline-offset: -4px;
-}
 .case[data-niveau="incomplet"] {
   background: var(--accent);
   color: var(--noir-100);
@@ -132,9 +128,6 @@ a.contenu:focus-visible {
 .case[data-niveau="incomplet"] .contenu,
 .case[data-niveau="critique"] .contenu {
   font: var(--text-texte-fort);
-}
-.case[data-niveau="critique"] a.contenu:focus-visible {
-  outline-color: var(--blanc);
 }
 .case[data-niveau="ferme"] {
   background: var(--surface-grise);
@@ -191,7 +184,7 @@ a.contenu:focus-visible {
   }
   .tete,
   .creneauNom {
-    font-size: 17px;
+    font-size: 18px;
     line-height: 24px;
   }
   .teteNote,
@@ -202,7 +195,7 @@ a.contenu:focus-visible {
     line-height: 22px;
   }
   .serviceNom {
-    font-size: 22px;
+    font-size: 24px;
     line-height: 28px;
   }
   .case {
@@ -210,11 +203,11 @@ a.contenu:focus-visible {
   }
   .contenu {
     min-height: 64px;
-    font-size: 19px;
+    font-size: 20px;
   }
   .case[data-niveau="incomplet"] .contenu,
   .case[data-niveau="critique"] .contenu {
-    font-size: 19px;
+    font-size: 20px;
   }
   .case[data-niveau="ferme"] .contenu {
     font-size: 16px;

@@ -24,11 +24,6 @@
   align-items: center;
   text-decoration: none;
 }
-.marque:focus-visible,
-.lien:focus-visible {
-  outline: var(--trait-cadre) solid var(--focus);
-  outline-offset: -2px;
-}
 
 .navigation {
   display: flex;
@@ -46,8 +41,8 @@
   text-decoration: none;
   color: var(--action);
   /* L'emplacement du soulignement est réservé : rien ne bouge quand l'onglet devient actif. */
-  border-top: 3px solid transparent;
-  border-bottom: 3px solid transparent;
+  border-top: var(--trait-cadre) solid transparent;
+  border-bottom: var(--trait-cadre) solid transparent;
 }
 .lien:hover {
   border-bottom-color: var(--filet);
@@ -66,8 +61,6 @@
 
 .acces {
   font: var(--text-legende);
-  font-size: 14px;
-  line-height: 20px;
   color: var(--texte-secondaire);
   white-space: nowrap;
 }

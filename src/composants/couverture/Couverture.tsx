@@ -126,7 +126,7 @@ export function Couverture({ etat, lundi, aujourdhui, recents, message }: Couver
       <ul className={styles.legende} aria-label="Légende">
         <li>
           <span className={styles.pastille} data-niveau="complet" aria-hidden />
-          Complet : tous les effectifs minimum sont atteints
+          Complet : tous les effectifs minimaux sont atteints
         </li>
         <li>
           <span className={styles.pastille} data-niveau="incomplet" aria-hidden />

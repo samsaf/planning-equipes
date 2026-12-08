@@ -3,7 +3,7 @@ import { nomComplet } from "@/domaine/regles";
 import type { MembreEquipe, ModelePlanning } from "./modele";
 import styles from "./planning.module.css";
 
-const NOM_DE_FONCTION = { IDE: "Infirmiers (IDE)", AS: "Aides-soignants (AS)", ASH: "Agents de service (ASH)" } as const;
+const NOM_DE_FONCTION = { IDE: "Infirmier.es (IDE)", AS: "Aides-soignant.es (AS)", ASH: "Agent.es de service (ASH)" } as const;
 
 function MembreFixe({ membre }: { membre: MembreEquipe }) {
   return <span className={styles.membreNom}>{nomComplet(membre.agent)}</span>;

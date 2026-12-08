@@ -149,7 +149,7 @@ function AgentDeplacable({
       {...attributes}
       onClick={surClic ? () => surClic(enPoste) : undefined}
     >
-      <NomEnCase agent={enPoste.agent} />
+      <NomEnCase enPoste={enPoste} />
     </button>
   );
 }

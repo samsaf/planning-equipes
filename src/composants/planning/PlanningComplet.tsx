@@ -152,7 +152,7 @@ export function PlanningComplet(props: PlanningCompletProps) {
           <p className={styles.piedEcran}>
             Toutes les données sont fictives.{" "}
             <Bouton variante="discret" onClick={siEcriture(() => setConfirmation(true))} disabled={enCours !== null}>
-              {enCours === "reinitialisation" ? "Réinitialisation en cours…" : "Réinitialiser la démo"}
+              {enCours === "reinitialisation" ? "Réinitialisation en cours…" : "Réinitialiser la démonstration"}
             </Bouton>
           </p>
         }

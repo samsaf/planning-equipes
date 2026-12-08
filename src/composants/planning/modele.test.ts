@@ -1,6 +1,7 @@
+import { nomComplet } from "../../domaine/regles";
 import { describe, expect, it } from "vitest";
 import { construireJeuDeDemo } from "../../demo/jeuDeDemo";
-import { chargeEnClair, clePoste, compteur, modeleDuPlanning, nomAbrege } from "./modele";
+import { chargeEnClair, clePoste, compteur, modeleDuPlanning } from "./modele";
 
 const AUJOURDHUI = "2026-12-08";
 const { etat } = construireJeuDeDemo(AUJOURDHUI);
@@ -30,7 +31,7 @@ describe("modèle de l'écran Planning", () => {
     expect(demainMatin.niveau).toBe("complet");
     expect(demainMatin.cle).toBe(clePoste({ serviceId: "chirurgie", jour: "2026-12-09", creneau: "matin" }));
     expect(demainMatin.groupes.map(compteur)).toEqual(["IDE 2/2", "AS 1/1", "ASH 1/1"]);
-    expect(demainMatin.groupes[0].agents.map((a) => nomAbrege(a.agent))).toEqual(["M. DUPONT", "H. LAMBERT"]);
+    expect(demainMatin.groupes[0].agents.map((a) => nomComplet(a.agent))).toEqual(["Marie DUPONT", "Hugo LAMBERT"]);
   });
 
   it("signale ce qui manque dans une case en sous-effectif", () => {
@@ -73,10 +74,7 @@ describe("modèle de l'écran Planning", () => {
     expect(chargeEnClair({ postes: 5, nuits: 3 })).toBe("5 postes, dont 3 nuits");
   });
 
-  it("abrège un nom pour une case étroite", () => {
-    const agent = { id: "x", fonction: "IDE" as const, serviceId: "chirurgie" };
-    expect(nomAbrege({ ...agent, prenom: "Marie", nom: "Dupont" })).toBe("M. DUPONT");
-    expect(nomAbrege({ ...agent, prenom: "Jean-Luc", nom: "Le Gall" })).toBe("J.-L. LE GALL");
+  it("compte une fonction présente sans être requise", () => {
     expect(compteur({ fonction: "ASH", requis: 0, presents: 1 })).toBe("ASH 1");
   });
 });

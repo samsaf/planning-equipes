@@ -165,11 +165,3 @@ export function modeleDuPlanning(etat: Etat, serviceId: string, lundi: string, a
   };
 }
 
-/** « M. DUPONT » : le nom tel qu'il tient dans une case étroite. */
-export function nomAbrege(agent: Agent): string {
-  const initiales = agent.prenom
-    .split(/([\s-]+)/)
-    .map((morceau) => (/^[\s-]+$/.test(morceau) ? morceau.trim() : `${morceau.charAt(0).toUpperCase()}.`))
-    .join("");
-  return `${initiales} ${agent.nom.toUpperCase()}`;
-}

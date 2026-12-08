@@ -18,10 +18,9 @@
   align-items: center;
   padding: var(--espace-3) var(--espace-1);
   font: var(--text-texte);
-  font-weight: 500;
   color: var(--action);
   text-decoration: none;
-  border-bottom: 3px solid transparent;
+  border-bottom: var(--trait-cadre) solid transparent;
   margin-bottom: -1px;
 }
 .service:hover {
@@ -54,22 +53,22 @@
   align-items: baseline;
   gap: var(--espace-3);
   /* Deux lignes réservées : la grille ne bouge pas quand un message arrive. */
-  min-height: calc(2lh + 2 * var(--espace-3) + 2 * var(--trait-filet));
+  min-height: calc(2lh + 2 * var(--espace-3) + 2 * var(--trait-cadre));
   margin: var(--espace-4) 0;
   padding: var(--espace-3) var(--espace-4);
-  border: var(--trait-filet) solid var(--filet);
-  border-left: var(--espace-1) solid var(--filet);
+  /* Un encadré à angles droits, dans la couleur du message : pas de filet latéral. */
+  border: var(--trait-cadre) solid var(--filet);
   background: var(--surface);
   color: var(--texte);
 }
 .bandeau[data-ton="refus"] {
-  border-left-color: var(--erreur);
+  border-color: var(--erreur);
 }
 .bandeau[data-ton="alerte"] {
-  border-left-color: var(--accent);
+  border-color: var(--accent);
 }
 .bandeau[data-ton="info"] {
-  border-left-color: var(--action);
+  border-color: var(--action);
 }
 .bandeauTitre {
   font: var(--text-texte-fort);
@@ -159,7 +158,7 @@
   background: var(--surface);
   /* Le cadre de mise en évidence est toujours là, transparent : rien ne bouge quand il s'allume. */
   outline: var(--trait-cadre) solid transparent;
-  outline-offset: -2px;
+  outline-offset: calc(-1 * var(--trait-cadre));
   transition: outline-color 0.3s ease-out;
 }
 .case[data-niveau="incomplet"],
@@ -173,20 +172,18 @@
 }
 .case[data-recent="true"] {
   outline-color: var(--action);
-  outline-width: 3px;
-  outline-offset: -3px;
+  outline-width: var(--trait-cadre);
+  outline-offset: calc(-1 * var(--trait-cadre));
   transition: none;
 }
-/* Une cellule de tableau ne peut pas servir de repère de largeur : c'est ce bloc qui le fait. */
 .contenu {
-  padding: 6px;
-  container-type: inline-size;
+  padding: var(--espace-2);
 }
 
-/* Bandeau orange en tête de case : un aplat à angles droits, texte noir (7:1). */
+/* Bandeau orange en tête de case : un aplat à angles droits, texte noir. */
 .caseAlerte {
-  margin: -6px -6px 6px;
-  padding: 2px 6px;
+  margin: calc(-1 * var(--espace-2)) calc(-1 * var(--espace-2)) var(--espace-2);
+  padding: 0 var(--espace-2);
   background: var(--accent);
   color: var(--noir-100);
   font: var(--text-coordonnees);
@@ -201,7 +198,7 @@
   margin-top: var(--espace-2);
 }
 .compteur {
-  margin: 0 0 2px;
+  margin: 0 0 var(--espace-1);
   font: var(--text-coordonnees);
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -222,40 +219,27 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--espace-1);
 }
 .agent {
   display: block;
   width: 100%;
-  padding: 2px 5px;
+  padding: 0 var(--espace-1);
   border: var(--trait-filet) solid var(--filet);
   border-radius: var(--rayon-doux);
   background: var(--surface);
   color: var(--texte);
   font: var(--text-nom);
-  font-size: 13px;
   text-align: left;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  /* « Prénom NOM » en entier : sur deux lignes si la case est étroite, jamais abrégé. */
+  overflow-wrap: anywhere;
 }
 .agent[data-genere="true"] {
-  border-left: 3px solid var(--action);
-}
-.nomLong {
-  display: none;
-}
-@container (min-width: 150px) {
-  .nomCourt {
-    display: none;
-  }
-  .nomLong {
-    display: inline;
-  }
+  border-left: var(--trait-cadre) solid var(--action);
 }
 .vacant {
   display: block;
-  padding: 2px 5px;
+  padding: 0 var(--espace-1);
   border: var(--trait-filet) dashed var(--bordure-champ);
   border-radius: var(--rayon-doux);
   color: var(--texte-secondaire);
@@ -285,13 +269,13 @@
   border-radius: var(--rayon-doux);
 }
 .legendeAgent[data-genere="true"] {
-  border-left: 3px solid var(--action);
+  border-left: var(--trait-cadre) solid var(--action);
 }
 .legendeCadre {
   width: 28px;
   height: 14px;
   outline: var(--trait-cadre) solid var(--accent);
-  outline-offset: -2px;
+  outline-offset: calc(-1 * var(--trait-cadre));
 }
 .legendeVacant {
   width: 28px;
@@ -339,7 +323,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: var(--espace-2);
   align-items: baseline;
-  padding: 3px 0;
+  padding: var(--espace-1) 0;
 }
 .membreNom {
   font: var(--text-nom);
@@ -385,8 +369,7 @@
 }
 .entreeMessage {
   margin: 0;
-  font-size: 15px;
-  line-height: 22px;
+  font: var(--text-texte);
 }
 .vide {
   margin: 0;
@@ -435,7 +418,7 @@ button.agent {
 /* Ce qu'on tient : le nom entier, cerné de bleu. */
 .fantome {
   display: inline-block;
-  padding: 3px var(--espace-2);
+  padding: var(--espace-1) var(--espace-2);
   border: var(--trait-cadre) solid var(--action);
   border-radius: var(--rayon-doux);
   background: var(--surface);
@@ -453,19 +436,19 @@ button.agent {
 }
 .case[data-survol="permis"] {
   outline-color: var(--action);
-  outline-width: 3px;
-  outline-offset: -3px;
+  outline-width: var(--trait-cadre);
+  outline-offset: calc(-1 * var(--trait-cadre));
   transition: none;
 }
 .case[data-survol="interdit"] {
   outline-color: var(--erreur);
-  outline-width: 3px;
-  outline-offset: -3px;
+  outline-width: var(--trait-cadre);
+  outline-offset: calc(-1 * var(--trait-cadre));
   transition: none;
 }
 .equipe {
   outline: var(--trait-cadre) dashed transparent;
-  outline-offset: -2px;
+  outline-offset: calc(-1 * var(--trait-cadre));
 }
 .equipe[data-cible="true"] {
   outline-color: var(--bordure-champ);
@@ -496,12 +479,12 @@ button.agent {
   min-width: 0;
 }
 .rapport {
-  border: var(--trait-filet) solid var(--filet);
-  border-left: var(--espace-1) solid var(--accent);
+  /* Encadré orange tant qu'il reste des places à pourvoir, bleu quand tout est couvert. */
+  border: var(--trait-cadre) solid var(--accent);
   padding: var(--espace-4);
 }
 .rapport[data-complet="true"] {
-  border-left-color: var(--action);
+  border-color: var(--action);
 }
 .rapportTete {
   display: flex;
@@ -534,8 +517,7 @@ button.agent {
   text-transform: uppercase;
 }
 .rapportQuoi {
-  font: var(--text-legende);
-  font-weight: 700;
+  font: var(--text-texte-fort);
 }
 .rapportPourquoi {
   font: var(--text-legende);
@@ -570,12 +552,12 @@ button.agent {
   }
   .jour,
   .creneauNom {
-    font-size: 17px;
+    font-size: 18px;
     line-height: 24px;
   }
   .jourNote,
   .creneauHoraires {
-    font-size: 14px;
+    font-size: 15px;
     line-height: 20px;
   }
   .compteur,
@@ -594,12 +576,11 @@ button.agent {
   }
   .membreNom,
   .fantome {
-    font-size: 17px;
+    font-size: 18px;
     line-height: 26px;
   }
   .membreCharge,
   .membreAbsence,
-  .rapportQuoi,
   .rapportPourquoi,
   .rapportHeure,
   .piedEcran,
@@ -618,7 +599,7 @@ button.agent {
     grid-template-columns: 80px 148px minmax(0, 1fr);
   }
   .entreeMessage {
-    font-size: 17px;
+    font-size: 18px;
     line-height: 26px;
   }
 }

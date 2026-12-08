@@ -3,7 +3,6 @@ import { nomComplet } from "@/domaine/regles";
 import type { NiveauCouverture } from "@/domaine/types";
 import {
   compteur,
-  nomAbrege,
   type AgentEnPoste,
   type CaseDuPlanning,
   type GroupeFonction,
@@ -18,12 +17,14 @@ const NOM_DU_NIVEAU: Record<NiveauCouverture, string> = {
   ferme: "Fermé",
 };
 
-/** Le nom d'un agent dans une case : abrégé si la case est étroite, entier sinon. */
-export function NomEnCase({ agent }: { agent: AgentEnPoste["agent"] }) {
+/** Le nom d'un agent dans une case : toujours « Prénom NOM », et sa provenance dite aussi en toutes lettres. */
+export function NomEnCase({ enPoste }: { enPoste: AgentEnPoste }) {
   return (
     <>
-      <span className={styles.nomCourt}>{nomAbrege(agent)}</span>
-      <span className={styles.nomLong}>{nomComplet(agent)}</span>
+      {nomComplet(enPoste.agent)}
+      {enPoste.affectation.origine === "generateur" ? (
+        <span className="hors-ecran">, proposé par le générateur</span>
+      ) : null}
     </>
   );
 }
@@ -35,7 +36,7 @@ function AgentFixe({ enPoste }: { enPoste: AgentEnPoste }) {
       data-genere={enPoste.affectation.origine === "generateur"}
       title={nomComplet(enPoste.agent)}
     >
-      <NomEnCase agent={enPoste.agent} />
+      <NomEnCase enPoste={enPoste} />
     </span>
   );
 }

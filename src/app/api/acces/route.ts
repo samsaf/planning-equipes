@@ -15,7 +15,7 @@ export async function POST(requete: Request) {
   }
   const corps = await lireCorps(requete);
   if (!codeValide(texte(corps, "code"), process.env.DEMO_CODE)) {
-    return refus(401, "acces", "Ce code n'est pas le code de démonstration.");
+    return refus(401, "acces", "Code non reconnu. Saisissez le code de démonstration.");
   }
   (await cookies()).set(NOM_DU_COOKIE, signerAcces(secret, new Date()), {
     httpOnly: true,

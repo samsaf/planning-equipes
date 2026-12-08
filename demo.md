@@ -16,7 +16,7 @@ Toutes les données sont fictives.
 | --- | --- | --- |
 | 1 | Ouvrir l'application dans le navigateur projeté, plein écran, zoom 100 %. | Le planning de **Chirurgie 4e**, semaine en cours. En haut à droite : « Lecture seule ». |
 | 2 | **Saisir le code** (en haut à droite), entrer le code de démonstration. | « Modification activée ». |
-| 3 | En bas de page : **Réinitialiser la démo**, confirmer. | Bandeau « Démonstration ». La semaine en cours est presque pleine, 2 postes en sous-effectif en chirurgie. |
+| 3 | En bas de page : **Réinitialiser la démonstration**, confirmer. | Bandeau « Démonstration ». La semaine en cours est presque pleine, 2 postes en sous-effectif en chirurgie. |
 | 4 | Ouvrir Claude Code dans un terminal à côté du navigateur. Vérifier le serveur avec `/mcp`. | Le serveur **planning** est connecté et propose 7 outils. |
 | 5 | Revenir sur le planning de Chirurgie 4e, semaine en cours. Ne plus toucher au navigateur pendant le temps fort 4. | — |
 
@@ -126,7 +126,7 @@ Placer le navigateur et le terminal côte à côte. **Ne plus toucher au navigat
 
 | Symptôme | Geste |
 | --- | --- |
-| Le planning n'est pas dans l'état de départ (répétition précédente). | **Réinitialiser la démo** en bas de page, puis reprendre. Dix secondes. |
+| Le planning n'est pas dans l'état de départ (répétition précédente). | **Réinitialiser la démonstration** en bas de page, puis reprendre. Dix secondes. |
 | « Lecture seule » : un glisser-déposer ouvre la fenêtre du code. | Saisir le code de démonstration ; l'accès tient 12 heures. |
 | Indicateur « Connexion interrompue ». | Attendre : l'écran se resynchronise seul à la reconnexion. Sinon, recharger la page. |
 | Claude ne trouve pas le serveur. | `/mcp` dans Claude Code ; s'il manque, relancer la commande `claude mcp add` ci-dessus. |
