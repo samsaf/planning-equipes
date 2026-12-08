@@ -1,15 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAcces } from "@/composants/cadre/Acces";
-import { Bouton, TitrePage } from "@/composants/charte";
 import { actionsApi } from "@/composants/donnees/actions";
-import { usePlanningEnDirect } from "@/composants/donnees/usePlanningEnDirect";
+import { usePlanningEnDirect, type EvenementJournal } from "@/composants/donnees/usePlanningEnDirect";
 import { ajouterJours, formaterSemaine } from "@/domaine/calendrier";
 import { NOM_DE_L_ORIGINE, heure } from "./Journal";
 import type { Message } from "./messages";
 import { PlanningComplet } from "./PlanningComplet";
-import styles from "./planning.module.css";
+import { Chargement } from "./Chargement";
 
 /** Un message reste affiché ce temps-là, puis l'état de la semaine revient. */
 const DUREE_DU_MESSAGE_MS = 20000;
@@ -27,15 +26,8 @@ export function useBandeau(): [Message | null, (message: Message | null) => void
   return [message, dire];
 }
 
-/** L'écran Planning branché sur la base : lecture avec la clé publique, mises à jour en direct. */
-export function PlanningEnDirect({ serviceId, lundi }: { serviceId: string; lundi: string }) {
-  // Les règles regardent jusqu'à 5 jours avant et après : une semaine de marge de chaque côté.
-  const direct = usePlanningEnDirect(ajouterJours(lundi, -7), ajouterJours(lundi, 13));
-  const acces = useAcces();
-  const [message, dire] = useBandeau();
-
-  // Chaque action reçue en direct — de l'interface, du générateur ou de Claude — est annoncée.
-  const dernier = direct.dernier;
+/** Chaque action reçue en direct — de l'interface, du générateur ou de Claude — est annoncée. */
+export function useAnnonces(dernier: EvenementJournal | null, dire: (message: Message | null) => void) {
   useEffect(() => {
     if (!dernier) return;
     const ton = dernier.type === "refus" ? "refus" : dernier.message.includes("Alerte :") ? "alerte" : "info";
@@ -44,24 +36,50 @@ export function PlanningEnDirect({ serviceId, lundi }: { serviceId: string; lund
     );
     return () => window.clearTimeout(annonce);
   }, [dernier, dire]);
+}
+
+/** La mise en évidence d'une case visée par l'adresse dure ce temps-là. */
+const DUREE_DE_LA_VISEE_MS = 6000;
+
+/** Arrivé depuis la carte de couverture : l'adresse désigne une case (« #2026-12-10_apres_midi »). */
+function useCaseVisee(serviceId: string): string | null {
+  const [visee, setVisee] = useState<string | null>(null);
+  useEffect(() => {
+    const [jour, ...creneau] = decodeURIComponent(window.location.hash.slice(1)).split("_");
+    if (!jour || creneau.length === 0) return;
+    const allumage = window.setTimeout(() => setVisee(`${serviceId}|${jour}|${creneau.join("_")}`));
+    const extinction = window.setTimeout(() => setVisee(null), DUREE_DE_LA_VISEE_MS);
+    return () => {
+      window.clearTimeout(allumage);
+      window.clearTimeout(extinction);
+    };
+  }, [serviceId]);
+  return visee;
+}
+
+/** L'écran Planning branché sur la base : lecture avec la clé publique, mises à jour en direct. */
+export function PlanningEnDirect({ serviceId, lundi }: { serviceId: string; lundi: string }) {
+  // Les règles regardent jusqu'à 5 jours avant et après : une semaine de marge de chaque côté.
+  const direct = usePlanningEnDirect(ajouterJours(lundi, -7), ajouterJours(lundi, 13));
+  const acces = useAcces();
+  const [message, dire] = useBandeau();
+
+  useAnnonces(direct.dernier, dire);
+  const visee = useCaseVisee(serviceId);
+  const recents = useMemo(
+    () => (visee ? new Set([...direct.recents, visee]) : direct.recents),
+    [direct.recents, visee],
+  );
 
   if (direct.statut !== "pret" || !direct.etat || !direct.aujourdhui) {
     return (
-      <>
-        <TitrePage titre="Planning des équipes" sousTitre={`Semaine ${formaterSemaine(lundi)}`} />
-        <div className={styles.etat} role="status">
-          {direct.statut === "erreur" ? (
-            <>
-              <p>Le planning n&apos;a pas pu être chargé. Vérifiez la connexion, puis réessayez.</p>
-              <Bouton variante="secondaire" onClick={direct.recharger}>
-                Réessayer
-              </Bouton>
-            </>
-          ) : (
-            <p>Chargement du planning…</p>
-          )}
-        </div>
-      </>
+      <Chargement
+        titre="Planning des équipes"
+        sousTitre={`Semaine ${formaterSemaine(lundi)}`}
+        echec="Le planning n'a pas pu être chargé."
+        erreur={direct.statut === "erreur"}
+        recharger={direct.recharger}
+      />
     );
   }
 
@@ -81,7 +99,7 @@ export function PlanningEnDirect({ serviceId, lundi }: { serviceId: string; lund
       lundi={lundi}
       aujourdhui={direct.aujourdhui}
       journal={direct.journal}
-      recents={direct.recents}
+      recents={recents}
       message={affiche}
       dire={dire}
       modifier={direct.modifier}

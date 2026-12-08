@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { TitrePage } from "@/composants/charte";
-import { estUnJour, formaterSemaine, lundiDe } from "@/domaine/calendrier";
+import { CouvertureEnDirect } from "@/composants/couverture/CouvertureEnDirect";
+import { estUnJour, lundiDe } from "@/domaine/calendrier";
 
 async function Couverture({ params }: Pick<PageProps<"/couverture/[semaine]">, "params">) {
   const { semaine } = await params;
@@ -9,7 +10,7 @@ async function Couverture({ params }: Pick<PageProps<"/couverture/[semaine]">, "
   const lundi = lundiDe(semaine);
   if (lundi !== semaine) redirect(`/couverture/${lundi}`);
 
-  return <TitrePage titre="Couverture des postes" sousTitre={`Semaine ${formaterSemaine(lundi)}`} />;
+  return <CouvertureEnDirect lundi={lundi} />;
 }
 
 export default function Page({ params }: PageProps<"/couverture/[semaine]">) {
