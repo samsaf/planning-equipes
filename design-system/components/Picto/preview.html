@@ -1,0 +1,25 @@
+<!-- @dsCard group="Marque" height=200 subtitle="Nus et dans le cercle du livret d’accueil" -->
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Picto — aperçu</title>
+<style>
+  body { margin: 0; background: var(--surface); }
+  .row { display: flex; align-items: center; gap: 20px; padding: 16px 24px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div id="root" class="row"></div>
+<script>
+  var A = window.Almaviva, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h(React.Fragment, null,
+      h(A.Picto, { src: '/_blob/79cdaecfee404d86dc2f1f8566d9a235', alt: 'Soins' }),
+      h(A.Picto, { src: '/_blob/d46dc6e61593cc02c746aee076d14153', alt: 'Médecin' }),
+      h(A.Picto, { src: '/_blob/e78abc959d63a8e6b7121362a2720d83', alt: 'Accès' }),
+      h(A.Picto, { src: '/_blob/4fb060f4a4ab4cbd90dd87b4f2a8d17a', alt: 'Horaires', cercle: true, taille: 80 }),
+      h(A.Picto, { src: '/_blob/b1c1f3469f731a081f42b6b819b25c6a', alt: 'Repas', cercle: true, taille: 80 }),
+      h(A.Picto, { src: '/_blob/119bcb2501ffe7a591e18eebfcb94830', alt: 'Téléphone', cercle: true, taille: 80 }))
+  );
+</script>
+</body>
+</html>

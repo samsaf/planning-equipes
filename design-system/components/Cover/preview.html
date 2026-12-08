@@ -1,0 +1,50 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Almaviva Santé</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--surface); color: var(--texte); font-family: var(--font-helvetica); overflow: hidden; }
+  .cover { position: relative; height: 288px; overflow: hidden; }
+  .art { position: absolute; top: 0; left: 480px; width: 480px; height: 288px; overflow: hidden; }
+  .art svg { display: block; width: 480px; height: 288px; }
+  .tint { fill: var(--noir-10); }
+  .deep { fill: var(--intercalaire); }
+  .brand { fill: var(--bleu-almaviva); }
+  .accent { fill: var(--orange-almaviva); }
+  .blk { rx: var(--rayon-droit); }
+  .words { position: absolute; left: var(--espace-8); bottom: var(--espace-6); max-width: 440px; }
+  .name { margin: 0; font-family: var(--font-helvetica); font-size: 80px; line-height: .95; font-weight: 100; letter-spacing: 0.08em; color: var(--texte); }
+  .tag { margin: var(--espace-3) 0 0 4px; font-family: var(--font-muli); font-size: 14px; line-height: 20px; font-weight: 300; letter-spacing: 0.07em; color: var(--texte-secondaire); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      noir-10 tint 208×248 bled off the bottom · intercalaire (noir-80) slab 192×288 bled top and bottom · bleu-almaviva 192×88 closing the slab's foot · orange-almaviva band 32×288 bled off the right edge — ≈42% of 960×288
+  arrangement the charte's divider page: a dark full-height slab with a narrow orange strip on its outer edge, the blue block at its foot, the tint to the left as relief
+  pattern     one oversized glyph: the « A » of Almaviva at 100% (bleu-almaviva strokes, orange-almaviva bar), its tail clipped by the slab — the charte names the A as its one graphic element, used alone at 100% or 20%/15%
+  scales      sides in espace-2 multiples (32, 88, 192, 208, 248); offsets espace-6 (24) and espace-8 (32); corners rayon-droit (square, as the charte's encadrés and bands)
+-->
+<rect class="tint blk" x="24" y="40" width="208" height="248"/>
+<g transform="translate(56 8) scale(2)">
+  <path class="brand" d="M95.08 121.84C81.35 119.27 75.05 86.05 72.96 71.72C71.29 72.14 69.56 72.54 67.71 72.92C72.29 91.46 77.56 111.51 85.28 119.35C101.98 136.31 117.26 112.44 117.26 112.44C117.26 112.44 107.61 124.18 95.08 121.84"/>
+  <path class="brand" d="M72.12 65.21C66.64 33.91 65.71 0 51.04 0.05C23.53 0.13 0 108.27 0 108.27C0 108.27 18.95 30.03 46.15 32.8C58.91 34.09 61.82 50.32 66.37 67.65C68.29 67.12 70.23 66.51 72.18 65.81C72.14 65.42 72.12 65.21 72.12 65.21"/>
+  <path class="accent" d="M97.69 58.17C96.64 56.21 93.13 56.02 81.38 61.89C78.28 63.44 75.21 64.73 72.18 65.81C70.23 66.51 68.29 67.12 66.37 67.65C37.91 75.53 19.26 67.07 19.26 67.07C28.12 74.37 43.79 76.64 56.46 74.87C60.55 74.29 64.27 73.64 67.71 72.92C69.55 72.54 71.3 72.13 72.96 71.72C91.79 67.03 99.03 60.68 97.69 58.17"/>
+</g>
+<rect class="deep blk" x="256" y="-8" width="192" height="208"/>
+<rect class="brand blk" x="256" y="200" width="192" height="96"/>
+<rect class="accent blk" x="448" y="-8" width="40" height="304"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Almaviva<br>Santé</h1>
+<p class="tag">Tous acteurs de votre santé</p>
+</div>
+</div>
+</body>
+</html>

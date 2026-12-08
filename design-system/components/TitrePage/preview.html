@@ -1,0 +1,21 @@
+<!-- @dsCard group="Marque" height=300 subtitle="Titre numéroté et page intercalaire" -->
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>TitrePage — aperçu</title>
+<style>
+  body { margin: 0; background: var(--surface); }
+  .row { display: flex; flex-direction: column; gap: 8px; padding: 0 24px 16px; }
+</style>
+</head>
+<body>
+<div id="root" class="row"></div>
+<script>
+  var A = window.Almaviva, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h(React.Fragment, null,
+      h(A.TitrePage, { numero: 12, titre: 'Le logo Almaviva & établissements', sousTitre: 'Sa protection' }),
+      h(A.TitrePage, { intercalaire: true, titre: 'Les supports digitaux' }))
+  );
+</script>
+</body>
+</html>

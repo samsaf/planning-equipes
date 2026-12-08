@@ -1,0 +1,21 @@
+<!-- @dsCard group="Interface" height=150 subtitle="Avec aide, en erreur" -->
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Champ — aperçu</title>
+<style>
+  body { margin: 0; background: var(--surface); }
+  .row { display: flex; gap: 32px; padding: 16px 24px; align-items: flex-start; }
+</style>
+</head>
+<body>
+<div id="root" class="row"></div>
+<script>
+  var A = window.Almaviva, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h(React.Fragment, null,
+      h(A.Champ, { label: "Date d'entrée", aide: 'Format JJ/MM/AAAA', placeholder: '12/01/2026' }),
+      h(A.Champ, { label: 'Numéro de séjour', defaultValue: 'S-2026', erreur: 'Saisissez les 8 chiffres du numéro de séjour.' }))
+  );
+</script>
+</body>
+</html>

@@ -1,0 +1,525 @@
+{
+  "manifestVersion": 3,
+  "name": "Almaviva Santé",
+  "namespace": "Almaviva",
+  "files": [
+    "assets/Graphisme/README.md",
+    "assets/Logos/README.md",
+    "assets/Pictogrammes/README.md",
+    "components/BandeauIntervenant/README.md",
+    "components/Banniere/README.md",
+    "components/Bouton/README.md",
+    "components/Champ/README.md",
+    "components/Encadre/README.md",
+    "components/Etiquette/README.md",
+    "components/FiligraneA/README.md",
+    "components/Logo/README.md",
+    "components/Picto/README.md",
+    "components/TitrePage/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/index.d.ts",
+    "tokens.css"
+  ],
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18",
+      "global": "React"
+    },
+    {
+      "name": "react-dom",
+      "version": "18",
+      "global": "ReactDOM"
+    }
+  ],
+  "components": [
+    {
+      "name": "Logo",
+      "group": "Marque",
+      "summary": "Pose le logo Almaviva Santé avec sa zone de protection, seul ou en bloc d'établissement."
+    },
+    {
+      "name": "FiligraneA",
+      "group": "Marque",
+      "summary": "Le « A » de Almaviva comme élément graphique : à 100 %, ou en filigrane à 20 % ou 15 % pour habiller un document ou un écran."
+    },
+    {
+      "name": "TitrePage",
+      "group": "Marque",
+      "summary": "Titre de page ou de section à la manière de la charte : numéro, filet vertical, titre en haut de casse en Helvetica Neue Thin espacé, sous-titre en Medium espa…"
+    },
+    {
+      "name": "Bouton",
+      "group": "Interface",
+      "summary": "Ajout écran (la charte ne dessine pas de bouton), construit avec ses couleurs et sa typographie."
+    },
+    {
+      "name": "Champ",
+      "group": "Interface",
+      "summary": "Ajout écran : champ de saisie avec libellé, aide et message d'erreur reliés au champ."
+    },
+    {
+      "name": "Etiquette",
+      "group": "Interface",
+      "summary": "Ajout écran : un ou deux mots de statut ou de catégorie, en DIN haut de casse."
+    },
+    {
+      "name": "Encadre",
+      "group": "Supports",
+      "summary": "Les deux encadrés de la charte : le cadre blanc d'un filet posé sur une photo (bannières, couvertures de réseaux sociaux) et l'encadré orange en angles qui ent…"
+    },
+    {
+      "name": "BandeauIntervenant",
+      "group": "Supports",
+      "summary": "L'habillage des vidéos : nom de l'intervenant.e en blanc dans l'encadré orange en angles, fonction en blanc en haut de casse dans l'encadré bleu, logo Almaviva…"
+    },
+    {
+      "name": "Banniere",
+      "group": "Supports",
+      "summary": "La bannière d'accueil d'un site : photo de l'établissement ou bannière standard, baseline du groupe en blanc, accès rapides séparés par des filets blancs."
+    },
+    {
+      "name": "Picto",
+      "group": "Marque",
+      "summary": "Affiche un pictogramme de la charte (assets/Pictogrammes/), nu ou dans le cercle gris du livret d'accueil."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "almaviva-sante-logo.svg",
+        "patient-debout.svg",
+        "rse.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Logos/almaviva-sante-logo.svg",
+          "id": "f533aca62443bc738b2cb42f9e1222ea"
+        },
+        {
+          "path": "assets/Logos/patient-debout.svg",
+          "id": "42478962af9ed2237cfc499c4bad96cc"
+        },
+        {
+          "path": "assets/Logos/rse.svg",
+          "id": "0bed0b48cec67bc16c410fb522a72354"
+        }
+      ]
+    },
+    {
+      "name": "Graphisme",
+      "order": [
+        "a-almaviva.svg",
+        "a-almaviva-sans-barre.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Graphisme/a-almaviva.svg",
+          "id": "673e49fb40028c49dfbb7c5e2e3a1986"
+        },
+        {
+          "path": "assets/Graphisme/a-almaviva-sans-barre.svg",
+          "id": "1e86e50aec3ad998ba5c991987aaa89f"
+        }
+      ]
+    },
+    {
+      "name": "Pictogrammes",
+      "tile": "s",
+      "order": [
+        "lit.svg",
+        "croix-medicale.svg",
+        "ordinateur.svg",
+        "teleconsultation.svg",
+        "etablissement.svg",
+        "question.svg",
+        "verification.svg",
+        "main.svg",
+        "maison-medicale.svg",
+        "localisation.svg",
+        "plan.svg",
+        "os.svg",
+        "livret-information.svg",
+        "lit-medicalise.svg",
+        "medecin.svg",
+        "infirmiere.svg",
+        "documents.svg",
+        "livret-sante.svg",
+        "repas.svg",
+        "television.svg",
+        "telephone.svg",
+        "fauteuil.svg",
+        "crayon.svg",
+        "nez.svg",
+        "oreiller.svg",
+        "sac.svg",
+        "don.svg",
+        "petit-dejeuner.svg",
+        "calendrier.svg",
+        "bien-etre.svg",
+        "poignee-de-main.svg",
+        "horloge.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Pictogrammes/lit.svg",
+          "id": "69a3fad11b474cbe486829d322c7d2f6"
+        },
+        {
+          "path": "assets/Pictogrammes/croix-medicale.svg",
+          "id": "79cdaecfee404d86dc2f1f8566d9a235"
+        },
+        {
+          "path": "assets/Pictogrammes/ordinateur.svg",
+          "id": "79d734e335e561e3d95befa74bcfecc3"
+        },
+        {
+          "path": "assets/Pictogrammes/teleconsultation.svg",
+          "id": "9bd068e1c2a323e376abfa772cfd2aca"
+        },
+        {
+          "path": "assets/Pictogrammes/etablissement.svg",
+          "id": "d8cf87332d67454e51cd456134b70ca1"
+        },
+        {
+          "path": "assets/Pictogrammes/question.svg",
+          "id": "3c48226805860ca20b0860bc31387b75"
+        },
+        {
+          "path": "assets/Pictogrammes/verification.svg",
+          "id": "990a7bf8ffa9892713845bca86de07e5"
+        },
+        {
+          "path": "assets/Pictogrammes/main.svg",
+          "id": "7cb2f2630b3091173d2f4ed5b04364e8"
+        },
+        {
+          "path": "assets/Pictogrammes/maison-medicale.svg",
+          "id": "4c078558fbe1da059d6dbeb55b98891c"
+        },
+        {
+          "path": "assets/Pictogrammes/localisation.svg",
+          "id": "e78abc959d63a8e6b7121362a2720d83"
+        },
+        {
+          "path": "assets/Pictogrammes/plan.svg",
+          "id": "da12d8ca5c0ca2a235e2d77319ec7e94"
+        },
+        {
+          "path": "assets/Pictogrammes/os.svg",
+          "id": "451e490728214e95b6f2b00b2e0ccda0"
+        },
+        {
+          "path": "assets/Pictogrammes/livret-information.svg",
+          "id": "d43d6d177731d0a81c14b1b21fec4c85"
+        },
+        {
+          "path": "assets/Pictogrammes/lit-medicalise.svg",
+          "id": "16e9e2bd33276566a76817bfce12e89d"
+        },
+        {
+          "path": "assets/Pictogrammes/medecin.svg",
+          "id": "d46dc6e61593cc02c746aee076d14153"
+        },
+        {
+          "path": "assets/Pictogrammes/infirmiere.svg",
+          "id": "2873bf699ea30cc275a779922f6d9a3e"
+        },
+        {
+          "path": "assets/Pictogrammes/documents.svg",
+          "id": "a03ddb2c645bd313312fd5c5f8a02a1f"
+        },
+        {
+          "path": "assets/Pictogrammes/livret-sante.svg",
+          "id": "ea7f045796dd3099bf77a0f0389fdc20"
+        },
+        {
+          "path": "assets/Pictogrammes/repas.svg",
+          "id": "b1c1f3469f731a081f42b6b819b25c6a"
+        },
+        {
+          "path": "assets/Pictogrammes/television.svg",
+          "id": "c2617c8c1aeb3316ffc6d19d8645ba62"
+        },
+        {
+          "path": "assets/Pictogrammes/telephone.svg",
+          "id": "119bcb2501ffe7a591e18eebfcb94830"
+        },
+        {
+          "path": "assets/Pictogrammes/fauteuil.svg",
+          "id": "deadb49944293d9892f293b2ed6fe63f"
+        },
+        {
+          "path": "assets/Pictogrammes/crayon.svg",
+          "id": "0c0142e574fd99fbd78e9f05ea4919a1"
+        },
+        {
+          "path": "assets/Pictogrammes/nez.svg",
+          "id": "70787abc861b097628aac296b1b063f6"
+        },
+        {
+          "path": "assets/Pictogrammes/oreiller.svg",
+          "id": "20b84838009622ce66883e113112d3b2"
+        },
+        {
+          "path": "assets/Pictogrammes/sac.svg",
+          "id": "2f628a3cad9540eda2be8eec463b2066"
+        },
+        {
+          "path": "assets/Pictogrammes/don.svg",
+          "id": "c70f02b65ee4e2fe0e68fefa07965cb6"
+        },
+        {
+          "path": "assets/Pictogrammes/petit-dejeuner.svg",
+          "id": "5bd8a2261f9ff12340050cc8a73b3bb1"
+        },
+        {
+          "path": "assets/Pictogrammes/calendrier.svg",
+          "id": "efc3877cbf35ef098e0f1d21484c61f0"
+        },
+        {
+          "path": "assets/Pictogrammes/bien-etre.svg",
+          "id": "2edef94f4470a27456b08f1f4036e619"
+        },
+        {
+          "path": "assets/Pictogrammes/poignee-de-main.svg",
+          "id": "890fc47236ff5c5884c1720954e5105d"
+        },
+        {
+          "path": "assets/Pictogrammes/horloge.svg",
+          "id": "4fb060f4a4ab4cbd90dd87b4f2a8d17a"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Graphisme/a-almaviva-sans-barre.svg": {
+        "store": "blob",
+        "id": "1e86e50aec3ad998ba5c991987aaa89f",
+        "bytes": 590,
+        "type": "image/svg+xml"
+      },
+      "assets/Graphisme/a-almaviva.svg": {
+        "store": "blob",
+        "id": "673e49fb40028c49dfbb7c5e2e3a1986",
+        "bytes": 922,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/almaviva-sante-logo.svg": {
+        "store": "blob",
+        "id": "f533aca62443bc738b2cb42f9e1222ea",
+        "bytes": 9478,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/patient-debout.svg": {
+        "store": "blob",
+        "id": "42478962af9ed2237cfc499c4bad96cc",
+        "bytes": 24259,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/rse.svg": {
+        "store": "blob",
+        "id": "0bed0b48cec67bc16c410fb522a72354",
+        "bytes": 22849,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/bien-etre.svg": {
+        "store": "blob",
+        "id": "2edef94f4470a27456b08f1f4036e619",
+        "bytes": 2714,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/calendrier.svg": {
+        "store": "blob",
+        "id": "efc3877cbf35ef098e0f1d21484c61f0",
+        "bytes": 10634,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/crayon.svg": {
+        "store": "blob",
+        "id": "0c0142e574fd99fbd78e9f05ea4919a1",
+        "bytes": 3562,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/croix-medicale.svg": {
+        "store": "blob",
+        "id": "79cdaecfee404d86dc2f1f8566d9a235",
+        "bytes": 2299,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/documents.svg": {
+        "store": "blob",
+        "id": "a03ddb2c645bd313312fd5c5f8a02a1f",
+        "bytes": 4672,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/don.svg": {
+        "store": "blob",
+        "id": "c70f02b65ee4e2fe0e68fefa07965cb6",
+        "bytes": 3165,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/etablissement.svg": {
+        "store": "blob",
+        "id": "d8cf87332d67454e51cd456134b70ca1",
+        "bytes": 9354,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/fauteuil.svg": {
+        "store": "blob",
+        "id": "deadb49944293d9892f293b2ed6fe63f",
+        "bytes": 6365,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/horloge.svg": {
+        "store": "blob",
+        "id": "4fb060f4a4ab4cbd90dd87b4f2a8d17a",
+        "bytes": 5750,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/infirmiere.svg": {
+        "store": "blob",
+        "id": "2873bf699ea30cc275a779922f6d9a3e",
+        "bytes": 15498,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/lit-medicalise.svg": {
+        "store": "blob",
+        "id": "16e9e2bd33276566a76817bfce12e89d",
+        "bytes": 7270,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/lit.svg": {
+        "store": "blob",
+        "id": "69a3fad11b474cbe486829d322c7d2f6",
+        "bytes": 1984,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/livret-information.svg": {
+        "store": "blob",
+        "id": "d43d6d177731d0a81c14b1b21fec4c85",
+        "bytes": 6234,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/livret-sante.svg": {
+        "store": "blob",
+        "id": "ea7f045796dd3099bf77a0f0389fdc20",
+        "bytes": 4301,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/localisation.svg": {
+        "store": "blob",
+        "id": "e78abc959d63a8e6b7121362a2720d83",
+        "bytes": 2696,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/main.svg": {
+        "store": "blob",
+        "id": "7cb2f2630b3091173d2f4ed5b04364e8",
+        "bytes": 7321,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/maison-medicale.svg": {
+        "store": "blob",
+        "id": "4c078558fbe1da059d6dbeb55b98891c",
+        "bytes": 4727,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/medecin.svg": {
+        "store": "blob",
+        "id": "d46dc6e61593cc02c746aee076d14153",
+        "bytes": 8619,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/nez.svg": {
+        "store": "blob",
+        "id": "70787abc861b097628aac296b1b063f6",
+        "bytes": 2092,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/ordinateur.svg": {
+        "store": "blob",
+        "id": "79d734e335e561e3d95befa74bcfecc3",
+        "bytes": 9975,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/oreiller.svg": {
+        "store": "blob",
+        "id": "20b84838009622ce66883e113112d3b2",
+        "bytes": 4262,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/os.svg": {
+        "store": "blob",
+        "id": "451e490728214e95b6f2b00b2e0ccda0",
+        "bytes": 4008,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/petit-dejeuner.svg": {
+        "store": "blob",
+        "id": "5bd8a2261f9ff12340050cc8a73b3bb1",
+        "bytes": 3808,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/plan.svg": {
+        "store": "blob",
+        "id": "da12d8ca5c0ca2a235e2d77319ec7e94",
+        "bytes": 7499,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/poignee-de-main.svg": {
+        "store": "blob",
+        "id": "890fc47236ff5c5884c1720954e5105d",
+        "bytes": 7476,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/question.svg": {
+        "store": "blob",
+        "id": "3c48226805860ca20b0860bc31387b75",
+        "bytes": 3776,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/repas.svg": {
+        "store": "blob",
+        "id": "b1c1f3469f731a081f42b6b819b25c6a",
+        "bytes": 3084,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/sac.svg": {
+        "store": "blob",
+        "id": "2f628a3cad9540eda2be8eec463b2066",
+        "bytes": 2459,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/teleconsultation.svg": {
+        "store": "blob",
+        "id": "9bd068e1c2a323e376abfa772cfd2aca",
+        "bytes": 10476,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/telephone.svg": {
+        "store": "blob",
+        "id": "119bcb2501ffe7a591e18eebfcb94830",
+        "bytes": 3489,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/television.svg": {
+        "store": "blob",
+        "id": "c2617c8c1aeb3316ffc6d19d8645ba62",
+        "bytes": 8218,
+        "type": "image/svg+xml"
+      },
+      "assets/Pictogrammes/verification.svg": {
+        "store": "blob",
+        "id": "990a7bf8ffa9892713845bca86de07e5",
+        "bytes": 3752,
+        "type": "image/svg+xml"
+      }
+    },
+    "blobBytesUsed": 239637
+  }
+}

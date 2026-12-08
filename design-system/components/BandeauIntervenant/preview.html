@@ -1,0 +1,19 @@
+<!-- @dsCard group="Supports" height=300 subtitle="Sur une vidéo (fond de démonstration)" -->
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>BandeauIntervenant — aperçu</title>
+<style>
+  body { margin: 0; background: var(--surface); }
+  .row { position: relative; height: 280px; margin: 8px 24px; background: var(--noir-80); }
+</style>
+</head>
+<body>
+<div id="root" class="row"></div>
+<script>
+  var A = window.Almaviva, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h(A.BandeauIntervenant, { nom: 'Dr Claire MARTIN', fonction: 'Chirurgienne orthopédique' })
+  );
+</script>
+</body>
+</html>

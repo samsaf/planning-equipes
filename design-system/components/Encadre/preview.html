@@ -1,0 +1,24 @@
+<!-- @dsCard group="Supports" height=200 subtitle="Blanc sur photo, angles orange" -->
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Encadre — aperçu</title>
+<style>
+  body { margin: 0; background: var(--surface); }
+  .row { display: flex; align-items: center; justify-content: center; gap: 48px; padding: 32px; background: var(--intercalaire); color: var(--blanc); }
+</style>
+</head>
+<body>
+<div id="root" class="row"></div>
+<script>
+  var A = window.Almaviva, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h(React.Fragment, null,
+      h(A.Encadre, { variante: 'blanc' },
+        h('p', { style: { margin: 0, fontSize: 20, lineHeight: '26px', fontWeight: 700 } }, "Clinique de l'Yvette"),
+        h('p', { style: { margin: 0, fontSize: 14, lineHeight: '20px' } }, 'Almaviva Santé')),
+      h(A.Encadre, { variante: 'angles' },
+        h('p', { style: { margin: 0, fontSize: 22, lineHeight: '28px' } }, 'Dr Claire MARTIN')))
+  );
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!-- @dsCard group="Interface" height=88 subtitle="Principal, secondaire, discret, inactif" -->
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Bouton — aperçu</title>
+<style>
+  body { margin: 0; background: var(--surface); }
+  .row { display: flex; align-items: center; gap: 16px; padding: 20px 24px; }
+</style>
+</head>
+<body>
+<div id="root" class="row"></div>
+<script>
+  var A = window.Almaviva, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h(React.Fragment, null,
+      h(A.Bouton, null, "Enregistrer l'admission"),
+      h(A.Bouton, { variante: 'secondaire' }, 'Imprimer'),
+      h(A.Bouton, { variante: 'discret' }, 'Annuler'),
+      h(A.Bouton, { disabled: true }, 'Valider'))
+  );
+</script>
+</body>
+</html>

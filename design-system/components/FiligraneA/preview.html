@@ -1,0 +1,23 @@
+<!-- @dsCard group="Marque" height=200 subtitle="100 %, 20 %, 15 %, sans barre" -->
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>FiligraneA — aperçu</title>
+<style>
+  body { margin: 0; background: var(--surface); }
+  .row { display: flex; align-items: flex-end; gap: 40px; padding: 16px 24px; }
+</style>
+</head>
+<body>
+<div id="root" class="row"></div>
+<script>
+  var A = window.Almaviva, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h(React.Fragment, null,
+      h(A.FiligraneA, { opacite: 1, taille: 150 }),
+      h(A.FiligraneA, { opacite: 0.2, taille: 150 }),
+      h(A.FiligraneA, { opacite: 0.15, taille: 150 }),
+      h(A.FiligraneA, { opacite: 1, taille: 100, barre: false }))
+  );
+</script>
+</body>
+</html>
